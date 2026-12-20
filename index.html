@@ -808,9 +808,9 @@ document.getElementById('list2').innerHTML=li(list2);
 
 /* ---------- carousel ---------- */
 const slides=[
- {h:'Make everyday treatment workflows simpler.',p:'Create treatment journeys from ready-to-use templates, bring relevant clinical information together and manage every step in one place. Less manual preparation and less switching between disconnected systems.',a:'orbit',t:'Connected devices',s:'All your devices in one place.'},
- {h:'Manage every device. From anywhere.',p:'Keep track of your TMS devices and treatment activity from one central platform. Whether you operate multiple treatment rooms or several clinic locations, maintain a clear overview of your TMS operations.',a:'connect',t:'Greater flexibility',s:"Care that isn't tied to a single device."},
- {h:'Spend less time on admin.',p:'Questionnaires, reports and session records update automatically, so more of your day goes to your patients.',a:'phases',t:'Simplify workflows',s:'Less time spent on manual tasks.'}
+ {h:'Manage every device. From anywhere.',p:'Keep track of your TMS devices and treatment activity from one central platform. Whether you operate multiple treatment rooms or several clinic locations, maintain a clear overview of your TMS operations.',a:'orbit',t:'Connected devices',s:'All your devices in one place.'},
+ {h:'More flexibility. Less coordination.',p:'With patient and treatment information available across connected devices, your team can coordinate treatments more easily, schedule patients more flexibly and make better use of available clinical resources.',a:'connect',t:'Greater flexibility',s:"Care that isn't tied to a single device."},
+ {h:'Make everyday treatment workflows simpler.',p:'Create treatment journeys from ready-to-use templates, bring relevant clinical information together and manage every step in one place. Less manual preparation and less switching between disconnected systems.',a:'phases',t:'Simplify workflows',s:'Less time spent on manual tasks.'}
 ];
 const ct=document.getElementById('ctext'),cv=document.getElementById('cvis'),its=document.getElementById('items'),cm=document.getElementById('cmob');
 ct.innerHTML=slides.map((s,i)=>`<div class="sl${i?'':' on'}" aria-hidden="${i?'true':'false'}"><h2 class="h4">${s.h}</h2><p>${s.p}</p></div>`).join('');
