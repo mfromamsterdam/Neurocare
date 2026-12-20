@@ -89,14 +89,14 @@
     const card = el('g', { transform: 'translate(489.5,177.84)' }, vcard(b.sh, IC.user, 'Anna Peterson', 'TMS Treatment'));
     b.svg.appendChild(lineG); b.svg.appendChild(devG); b.svg.appendChild(card);
     requestAnimationFrame(() => devs.forEach(d => { d.len = d.p.getTotalLength() || 400; }));
-    const T = [[0.25, 1.05], [2.25, 3.05], [4.25, 5.05]];    // draw windows; 1s pause between steps
-    const P = 8;                                            // loop period: build 0-5.4s, hold, reset 7-7.75s
+    const T = [[0.2, 0.9], [1.9, 2.6], [3.6, 4.3]];          // draw windows; 1s pause between steps
+    const P = 7;                                            // loop period = slide length: build 0-4.65s, hold, reset 5.8-6.6s
     function render(t) {
       t = ((t % P) + P) % P;
       devs.forEach((d, i) => {
         const len = d.len || d.p.getTotalLength() || 400;
         /* outro: lines run back up to the card, devices fade away (last device first) */
-        const o = eio(seg(t, 7 + (2 - i) * .08, 7.55 + (2 - i) * .08));
+        const o = eio(seg(t, 5.8 + (2 - i) * .08, 6.4 + (2 - i) * .08));
         const p = eio(seg(t, T[i][0], T[i][1])) * (1 - o);
         d.p.setAttribute('stroke-dasharray', `${len} ${len}`);
         d.p.setAttribute('stroke-dashoffset', (len * (1 - p)).toFixed(2));
@@ -138,28 +138,32 @@
     cards.slice().reverse().forEach(c => b.svg.appendChild(c.g));
     b.svg.appendChild(single);
     const C0 = { x: 488.5, y: 319 };
-    const P = 8;                                            // loop period: build 0-3.9s, hold, fold back 6.8-7.4s, return 7.4-7.95s
+    const P = 7;                                            // loop period = slide length
+    /* build 0.9-3.85s, hold, then every card glides straight back into the centre 5.5-6.35s */
+    const BACK = [5.5, 6.35];
     function render(t) {
       t = ((t % P) + P) % P;
-      /* single card glides to the Intake position while its content cross-fades; reverses at the end */
-      const m = eio(seg(t, .9, 1.75)) * (1 - eio(seg(t, 7.4, 7.95)));
-      const f = seg(t, 1.15, 1.6) * (1 - seg(t, 7.5, 7.85));
-      const x = lerp(C0.x, list[0].x, m), y = lerp(C0.y, list[0].y, m);
-      single.setAttribute('transform', `translate(${x.toFixed(2)},${y.toFixed(2)})`);
+      const k = eio(seg(t, BACK[0], BACK[1]));               // collapse progress, 0 -> 1
+      /* the single card glides to the Intake position while its content cross-fades */
+      const m = eio(seg(t, .9, 1.75));
+      const f = seg(t, 1.15, 1.6) * (1 - seg(t, BACK[0] + .3, BACK[1] - .1));
+      const x0 = lerp(lerp(C0.x, list[0].x, m), C0.x, k), y0 = lerp(lerp(C0.y, list[0].y, m), C0.y, k);
+      single.setAttribute('transform', `translate(${x0.toFixed(2)},${y0.toFixed(2)})`);
       single.setAttribute('opacity', (1 - f).toFixed(3));
-      cards[0].g.setAttribute('transform', `translate(${x.toFixed(2)},${y.toFixed(2)})`);
+      cards[0].g.setAttribute('transform', `translate(${x0.toFixed(2)},${y0.toFixed(2)})`);
       cards[0].g.setAttribute('opacity', f.toFixed(3));
       /* the next phases stagger out from the previous card, each arrow draws first */
       for (let i = 1; i < 4; i++) {
         const a0 = 1.75 + (i - 1) * .62;
-        const r0 = 6.8 + (3 - i) * .12, r = eio(seg(t, r0, r0 + .35));   // outro: last card folds back first
-        const ar = arrows[i - 1]; if (!ar.m) { const L = ar.a.getTotalLength && ar.a.getTotalLength(); if (L) { ar.len = L + 1; ar.m = 1; } } const pa = eio(seg(t, a0, a0 + .42)) * (1 - r), ph = eo(seg(t, a0 + .34, a0 + .5)) * (1 - eo(seg(t, r0 - .1, r0 + .05)));
+        const ar = arrows[i - 1]; if (!ar.m) { const L = ar.a.getTotalLength && ar.a.getTotalLength(); if (L) { ar.len = L + 1; ar.m = 1; } }
+        const fadeArrow = 1 - eo(seg(t, BACK[0] - .05, BACK[0] + .2));
+        const pa = eio(seg(t, a0, a0 + .42)), ph = eo(seg(t, a0 + .34, a0 + .5)) * fadeArrow;
         ar.a.setAttribute('stroke-dasharray', `${ar.len} ${ar.len}`); ar.a.setAttribute('stroke-dashoffset', (ar.len * (1 - pa)).toFixed(2));
-        ar.h.setAttribute('opacity', ph.toFixed(3));
-        const q = eoe(seg(t, a0 + .1, a0 + .85)) * (1 - r), prev = list[i - 1], cur = list[i];
-        const cxp = lerp(prev.x, cur.x, q), cyp = lerp(prev.y, cur.y, q);
-        cards[i].g.setAttribute('transform', `translate(${cxp.toFixed(2)},${cyp.toFixed(2)})`);
-        cards[i].g.setAttribute('opacity', (cl(seg(t, a0 + .1, a0 + .45)) * (1 - seg(t, r0 + .05, r0 + .3))).toFixed(3));
+        ar.a.setAttribute('opacity', fadeArrow.toFixed(3)); ar.h.setAttribute('opacity', ph.toFixed(3));
+        const q = eoe(seg(t, a0 + .1, a0 + .85)), prev = list[i - 1], cur = list[i];
+        const cx = lerp(lerp(prev.x, cur.x, q), C0.x, k), cy = lerp(lerp(prev.y, cur.y, q), C0.y, k);
+        cards[i].g.setAttribute('transform', `translate(${cx.toFixed(2)},${cy.toFixed(2)})`);
+        cards[i].g.setAttribute('opacity', (cl(seg(t, a0 + .1, a0 + .45)) * (1 - seg(t, BACK[0] + .15, BACK[1] - .15))).toFixed(3));
       }
     }
     render(0);
