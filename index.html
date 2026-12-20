@@ -16,7 +16,7 @@
 --t-lg:clamp(20px,1.4286vw,24px);--t-b:clamp(18px,1.19vw,20px);
 --e:cubic-bezier(.16,1,.3,1);--ne:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:150px}
+html{scroll-padding-top:150px;overflow-anchor:none}
 body{margin:0;background:#fff;color:#000;font:400 var(--t-b)/1.5 R,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:none}
 a{color:inherit;text-decoration:none}
@@ -246,7 +246,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .cvis .sc.on{opacity:1}
 .cvis::after{content:"";position:absolute;inset:0;box-shadow:inset -10px 0 50px -40px rgba(0,0,0,.25);pointer-events:none}
 .items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:30px;margin-top:50px}
-.it{text-align:left;cursor:pointer}
+.it{text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch}
 .it .pb{display:block;height:1px;background:rgba(167,167,167,.3);margin-bottom:40px;position:relative}
 .it .pb i{position:absolute;left:0;top:0;height:1px;width:0;background:#000}
 .it h4{font-weight:500;font-size:var(--t-lg);line-height:1.5}
@@ -394,7 +394,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
  <h1 class="hl" style="--d:.11s">Connected care. Simplified.</h1>
  <p class="sub hl" style="--d:.17s">One cloud-based platform to manage TMS devices, patients, treatments and clinical data across your entire practice.</p>
  <a class="cb pill hl" style="--d:.23s" href="#demo">Book a demo</a>
- <div class="hstage-w js-stage" data-w="1580" data-h="601" data-min=".34" data-max="1.2" data-fx="790">
+ <div class="hstage-w js-stage" data-w="1580" data-h="601" data-min=".34" data-max="1" data-fx="790">
   <div class="stage">
    <div class="ab hl pop" style="--d:.5s;left:67.05px;top:25px;width:429.802px;height:294.721px"><div class="rot"><div class="photo" style="width:422.863px;height:284.293px;transform:rotate(-1.43deg)"><img src="assets/photo-left.jpg" alt="Patient receiving TMS treatment"></div></div></div>
    <div class="ab hl pop" style="--d:.57s;left:1052.71px;top:289.23px;width:466.022px;height:360.338px"><div class="rot"><div class="photo" style="width:442.261px;height:327.455px;transform:rotate(4.39deg)"><img src="assets/photo-right.jpg" alt="Clinician operating a TMS device"></div></div></div>
@@ -698,6 +698,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
  </div>
 </footer>
 
+<script>if('scrollRestoration' in history)history.scrollRestoration='manual';</script>
 <script src="car-anim.js"></script>
 <script>
 {
@@ -733,13 +734,13 @@ cm.innerHTML=slides.map((s,i)=>`<div class="rv" style="--d:${i*.08}s"><div class
 /* animated visuals: one scene per slide (desktop 977x637, mobile square) */
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const play=[];
-const mk=(box,key,sq)=>{const sc=CarAnim[key](sq);box.appendChild(sc.svg);const o={sc,t0:null};if(RM)sc.render(sc.loop?0:sc.dur);play.push(o);return o};
+const mk=(box,key,sq)=>{const sc=CarAnim[key](sq);box.appendChild(sc.svg);const o={sc,t0:null};if(RM)sc.render(key==='orbit'?0:6);play.push(o);return o};
 const dsk=slides.map((s,i)=>mk(cv.children[i],s.a,false));
 const mob=slides.map((s,i)=>mk(cm.children[i].querySelector('.v'),s.a,true));
 const startScene=o=>{if(!RM){o.t0=performance.now();o.sc.render(0)}};
-const loop=now=>{for(const o of play){if(o.t0==null)continue;let t=(now-o.t0)/1000;if(!o.sc.loop&&t>o.sc.dur){t=o.sc.dur;o.sc.render(t);o.t0=null;continue}o.sc.render(t)}requestAnimationFrame(loop)};
+const loop=now=>{for(const o of play){if(o.t0!=null)o.sc.render((now-o.t0)/1000)}requestAnimationFrame(loop)};
 requestAnimationFrame(loop);
-const mio=new IntersectionObserver(es=>es.forEach(e=>{const o=mob[+e.target.dataset.k];if(e.isIntersecting){if(o.t0==null&&!o.done){o.done=!o.sc.loop;startScene(o)}}else if(o.sc.loop)o.t0=null}),{threshold:.4});
+const mio=new IntersectionObserver(es=>es.forEach(e=>{const o=mob[+e.target.dataset.k];if(e.isIntersecting){if(o.t0==null)startScene(o)}else o.t0=null}),{threshold:.4});
 mob.forEach((o,k)=>{const v=cm.children[k].querySelector('.v');v.dataset.k=k;mio.observe(v)});
 const DUR=7000;let cur=0,auto=true,timer=0,started=false;
 const bars=[...its.querySelectorAll('.pb i')],sls=[...ct.children],ims=[...cv.children],btn=[...its.children];
@@ -795,6 +796,9 @@ document.querySelectorAll('[data-reveal],.card').forEach(el=>io.observe(el));
 
 /* buttons: once their reveal has finished, switch to the quick hover transition */
 addEventListener('transitionend',e=>{const t=e.target;if(t.classList&&t.classList.contains('cb')&&e.propertyName==='opacity')t.classList.add('done')});
+
+/* always open at the top (unless a #section link was used), after the stages have their final height */
+if(!location.hash)scrollTo(0,0);addEventListener('load',()=>{if(!location.hash)scrollTo(0,0)});
 
 /* hero: play on load */
 const startHero=()=>setTimeout(()=>document.documentElement.classList.add('ld'),30);
