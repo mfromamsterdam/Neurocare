@@ -14,7 +14,7 @@
 --g:clamp(30px,5.952vw,100px);--sp:clamp(80px,8.93vw,150px);
 --t-hero:clamp(38px,3.571vw,60px);--t-h3:clamp(28px,2.976vw,50px);--t-h4:clamp(26px,2.381vw,40px);
 --t-lg:clamp(20px,1.4286vw,24px);--t-b:clamp(18px,1.19vw,20px);
---e:cubic-bezier(.16,1,.3,1)}
+--e:cubic-bezier(.16,1,.3,1);--ne:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:150px}
 body{margin:0;background:#fff;color:#000;font:400 var(--t-b)/1.5 R,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -29,16 +29,25 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .rule{height:1px;background:#000}
 .h3{font-weight:700;font-size:var(--t-h3);line-height:1.1}
 .h4{font-weight:700;font-size:var(--t-h4);line-height:1.1}
-.lg{font-weight:500;font-size:var(--t-lg);line-height:1.5}
-.mut{color:var(--grey)}
 
-/* reveal system */
-.rv{opacity:0;transform:translate3d(0,28px,0);transition:opacity .9s var(--e) var(--d,0s),transform 1.2s var(--e) var(--d,0s)}
+/* reveal system (scroll) */
+.rv{opacity:0;transform:translate3d(0,26px,0);transition:opacity .8s var(--e) calc(var(--d,0s)*.7),transform 1.05s var(--e) calc(var(--d,0s)*.7)}
 .in .rv,.rv.in{opacity:1;transform:none}
 
-/* pill buttons */
-.pill{display:inline-flex;align-items:center;justify-content:center;background:var(--cyan);color:#000;font-weight:500;font-size:var(--t-b);line-height:1;padding:20px 25px;border-radius:30px;transition:transform .3s ease-in-out;white-space:nowrap}
-.pill:hover{transform:scale(1.06)}
+/* ---------- buttons (live site behaviour) ---------- */
+/* pill CTA: scales up, label rolls in from below (cta_button + norText/HoverText) */
+.cb{position:relative;display:inline-flex;align-items:center;justify-content:center;border-radius:30px;font-weight:500;line-height:1;white-space:nowrap;transition:transform .4s ease,background-color .3s,border-color .3s}
+.cb .rl{position:relative;display:block}
+.cb .nt{display:block;transition:opacity .2s}
+.cb .ht{position:absolute;left:0;right:0;top:50%;text-align:center;opacity:0;visibility:hidden;transform:translateY(10px)}
+.cb.rv:not(.done){transition:opacity .8s var(--e) calc(var(--d,0s)*.7),transform 1.05s var(--e) calc(var(--d,0s)*.7)}
+.ld .cb.hl:not(.done){transition:opacity .9s var(--e) var(--d,0s),transform 1.15s var(--e) var(--d,0s)}
+.cb:hover{transform:scale(1.1)}
+.cb:hover .nt{opacity:0}
+.cb:hover .ht{opacity:1;visibility:visible;transform:translateY(-50%);transition:opacity .3s ease-in-out,transform .3s ease-in-out}
+.pill{background:var(--cyan);color:#000;font-size:var(--t-b);padding:20px 25px}
+.cb.o{background:#fff;border:1px solid #d9d9d9}
+.cb.o:hover{border-color:#a7a7a7}
 /* arrow text link (live: btnStyleUp) */
 .tl{display:inline-flex;align-items:center;gap:12px;font-weight:700;font-size:var(--t-b)}
 .tl .ar{position:relative;width:12px;height:12px;overflow:hidden;flex:none}
@@ -48,56 +57,61 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .tl:hover .ar img+img{transform:none}
 /* round arrow button (live: btnStyle) */
 .go{position:absolute;width:46px;height:46px;border-radius:50%;overflow:hidden;display:grid;place-items:center}
-.go::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--cyan);transition:transform .3s ease-in-out}
-.go img{position:absolute;left:17px;top:17px;width:12px;height:12px;transition:transform .35s ease-in-out}
+.go::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--cyan);transition:transform .2s ease-in-out}
+.go img{position:absolute;left:17px;top:17px;width:12px;height:12px;transition:transform .3s ease-in-out}
 .go img+img{transform:translate(-30px,30px)}
 .card:hover .go::before{transform:scale(1.1)}
 .card:hover .go img:first-of-type{transform:translate(30px,-30px)}
 .card:hover .go img+img{transform:none}
 
-/* ---------- NAV ---------- */
+/* ---------- NAV (matches live header) ---------- */
 .nav{position:sticky;top:0;z-index:50;background:#fff}
-.top{background:var(--bar);color:#fff;font-size:14px;height:54px;padding-inline:clamp(20px,2.976vw,50px);display:flex;align-items:center;justify-content:space-between}
+.top{background:var(--bar)}
+.top .in{max-width:1580px;margin:0 auto;height:44px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;font-weight:500;font-size:15px;line-height:17px}
 .top nav,.top .r{display:flex;align-items:center;gap:20px}
-.top a{opacity:.7;position:relative;transition:opacity .2s}
-.top a:hover,.top a.on{opacity:1}
-.top a.on::before{content:"";position:absolute;left:0;right:0;top:-18px;height:2px;background:#fff}
-.top .sep{width:1px;height:24px;background:rgba(255,255,255,.4)}
-.top .lang{display:flex;align-items:center;gap:8px;opacity:1}
-.main{height:88px;padding-inline:clamp(20px,2.976vw,50px);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;border-bottom:1px solid #e6e6e6}
-.logo img{width:142px;height:30px}
-.links{display:flex;gap:36px;font-size:18px}
+.top a{color:#a7a7a7;position:relative;transition:color .3s}
+.top a:hover,.top a.on{color:#fff}
+.top a.u::before{content:"";position:absolute;left:0;top:-14px;height:2px;width:0;background:#fff;transition:width .5s}
+.top a.u:hover::before,.top a.on::before{width:100%}
+.top .sep{width:1px;height:22px;background:rgba(255,255,255,.35)}
+.top .lang{display:flex;align-items:center;gap:8px}
+.top .lang svg{stroke:currentColor}
+.main{border-bottom:1px solid #d9dce1}
+.main .in{max-width:1580px;margin:0 auto;height:90px;padding:0 20px;display:flex;align-items:center;gap:20px}
+.logo{flex:none}
+.logo img{width:143px;height:30px}
+.links{flex:1;display:flex;justify-content:center;gap:25px;font-weight:500;font-size:clamp(16px,1.261vw,20px);line-height:1.5}
 .links a{position:relative}
-.links a::after{content:"";position:absolute;left:0;bottom:-6px;height:2px;width:100%;background:var(--cyan);transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
+.links a::after{content:"";position:absolute;left:0;right:0;bottom:-31px;height:3px;border-radius:3px;background:var(--cyan);transform:scaleX(0);transform-origin:left center;transition:transform .35s var(--ne)}
 .links a:hover::after{transform:scaleX(1)}
-.ctas{justify-self:end;display:flex;gap:16px}
-.ctas a{font-size:18px;line-height:1;padding:14px 22px;border-radius:30px;transition:transform .3s ease-in-out}
-.ctas a:hover{transform:scale(1.06)}
-.ctas .o{border:1px solid #d0d0d0}
+.ctas{flex:none;display:flex;gap:20px}
+.ctas .cb{font-size:17px;line-height:18px;padding:14px 20px}
 .ctas .c{background:var(--cyan)}
-.burger{display:none;width:44px;height:44px;justify-self:end;position:relative}
+.burger{display:none;width:44px;height:44px;margin-left:auto;position:relative}
 .burger i{position:absolute;left:8px;right:8px;height:2px;background:#000;transition:transform .3s,opacity .3s}
 .burger i:nth-child(1){top:14px}.burger i:nth-child(2){top:21px}.burger i:nth-child(3){top:28px}
 .nav.open .burger i:nth-child(1){transform:translateY(7px) rotate(45deg)}
 .nav.open .burger i:nth-child(2){opacity:0}
 .nav.open .burger i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 .mpanel{display:none}
+@media(max-width:1150px) and (min-width:1000px){.links{gap:18px}.ctas{gap:12px}.ctas .cb{padding:14px 16px}}
 @media(max-width:999px){
  .top,.links,.ctas{display:none}
- .main{height:80px;grid-template-columns:1fr auto;padding-inline:var(--g)}
+ .main .in{height:80px;padding:0 var(--g)}
  .logo img{width:124px;height:26px}
  .burger{display:block}
- .mpanel{display:block;position:fixed;inset:80px 0 0;background:#fff;padding:30px var(--g) 40px;overflow:auto;opacity:0;visibility:hidden;transform:translateY(-12px);transition:opacity .35s var(--e),transform .5s var(--e),visibility 0s .35s}
+ .mpanel{display:block;position:fixed;inset:81px 0 0;background:#fff;padding:24px var(--g) 40px;overflow:auto;opacity:0;visibility:hidden;transform:translateY(-12px);transition:opacity .35s var(--e),transform .5s var(--e),visibility 0s .35s}
  .nav.open .mpanel{opacity:1;visibility:visible;transform:none;transition:opacity .35s var(--e),transform .5s var(--e)}
  .mpanel .big a{display:block;font-weight:700;font-size:28px;line-height:1.1;padding:14px 0;border-bottom:1px solid #eee}
- .mpanel .small{display:grid;grid-template-columns:1fr 1fr;gap:6px 20px;margin:28px 0;color:var(--grey);font-size:18px}
+ .mpanel .small{display:grid;grid-template-columns:1fr 1fr;gap:8px 20px;margin:28px 0;color:var(--grey);font-size:17px}
  .mpanel .btns{display:grid;gap:12px}
- .mpanel .btns a{text-align:center;padding:16px;border-radius:30px;font-size:18px}
- .mpanel .btns .o{border:1px solid #d0d0d0}.mpanel .btns .c{background:var(--cyan)}
+ .mpanel .btns .cb{font-size:17px;padding:16px;width:100%}
+ .mpanel .btns .c{background:var(--cyan)}
+ .mpanel .btns .cb:hover{transform:scale(1.03)}
 }
 
-/* ---------- HERO ---------- */
-.hero{margin:clamp(12px,2.976vw,50px) auto 0;width:min(1580px,100% - 2*clamp(12px,2.976vw,50px));background:var(--light);border-radius:4px;overflow:hidden;text-align:center;padding-top:clamp(56px,5.952vw,100px)}
+/* ---------- HERO (new, full width with padding) ---------- */
+.hero{--hm:clamp(12px,2.976vw,50px);margin:var(--hm) var(--hm) 0;background:var(--light);border-radius:4px;overflow:hidden;text-align:center;padding-top:clamp(56px,5.952vw,100px)}
 .hero .lab{font-weight:500;font-size:var(--t-b);color:rgba(0,0,0,.6)}
 .hero h1{font-size:var(--t-hero);line-height:1.1;margin-top:20px;padding-inline:20px}
 .hero .sub{font-weight:500;font-size:var(--t-lg);color:var(--grey);max-width:676px;margin:32px auto 0;padding-inline:20px}
@@ -109,14 +123,15 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .rot{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
 .photo{border-radius:4px;overflow:hidden}
 .photo img{width:100%;height:100%;object-fit:cover}
-/* hero load animation (keyed off html.ld) */
-.hl{opacity:0;transform:translate3d(0,28px,0)}
-.ld .hl,.ld .hl.up,.ld .hl.pop{opacity:1;transform:none;transition:opacity 1s var(--e) var(--d,0s),transform 1.3s var(--e) var(--d,0s)}
-.hl.up{transform:translate3d(0,70px,0)}
-.hl.pop{transform:translate3d(0,40px,0) scale(.94)}
-.ld .pill.hl:hover,.in .pill.rv:hover{transform:scale(1.06);transition:transform .3s ease-in-out,background .3s}
+/* hero load animation */
+.hl{opacity:0;transform:translate3d(0,26px,0)}
+.hl.up{transform:translate3d(0,64px,0)}
+.hl.pop{transform:translate3d(0,36px,0) scale(.95)}
+.ld .hl{opacity:1;transform:none;transition:opacity .9s var(--e) var(--d,0s),transform 1.15s var(--e) var(--d,0s)}
+.ld .cb.hl:hover{transform:scale(1.1)}
+@media(max-width:767px){.hero .sub{margin-top:20px}.hero .pill{margin-top:26px}.hstage-w{margin-top:30px}}
 
-/* ---------- UI bits (bento + hero cards) ---------- */
+/* ---------- UI bits ---------- */
 .ui{background:#fff;border-radius:10px}
 .t20{font-weight:500;font-size:19.937px;line-height:26.915px;color:#333;white-space:nowrap}
 .s16{font-size:16px;line-height:23.07px;color:var(--g7);white-space:nowrap}
@@ -124,54 +139,71 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .tg{display:inline-flex;align-items:center;height:32px;padding:0 12px;border-radius:8px;font-weight:500;font-size:14px;line-height:1;white-space:nowrap;background:var(--light);color:var(--g7)}
 .tg.b{background:rgba(61,190,218,.1);color:#187a8f}
 .drop{filter:drop-shadow(0 15px 12px rgba(0,0,0,.05))}
+.row2{display:flex;justify-content:space-between}
 
 /* ---------- INTRO ---------- */
-.intro{display:grid;grid-template-columns:1fr 1fr;gap:30px;padding-top:clamp(36px,3.04vw,51px)}
+.intro-s{margin-top:clamp(40px,4.464vw,75px)}
+.intro{display:grid;grid-template-columns:1fr 1fr;gap:30px;padding-top:clamp(30px,3.04vw,51px)}
 .intro p{color:var(--grey);max-width:626px}
 
 /* ---------- BENTO ---------- */
-.bento{display:grid;grid-template-columns:minmax(0,977fr) minmax(0,472fr);gap:30px}
-.bento .r2{grid-template-columns:minmax(0,473fr) minmax(0,977fr)}
-.row{display:grid;gap:30px;grid-column:1/-1;grid-template-columns:inherit}
+.bento{display:grid;gap:30px}
+.row{display:grid;gap:30px;grid-template-columns:minmax(0,977fr) minmax(0,472fr)}
+.row.r2{grid-template-columns:minmax(0,473fr) minmax(0,977fr)}
 .card{position:relative;border-radius:4px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;--p:clamp(24px,2.976vw,50px)}
 .card .txt{padding:var(--p) var(--p) 0;position:relative;z-index:2}
 .card h3{font-weight:700;font-size:var(--t-lg);line-height:1.5;padding-right:56px}
-.card .bd{font-weight:500;font-size:var(--t-b);line-height:1.5;margin-top:clamp(14px,1.9vw,32px);opacity:.5}
+.card .bd{font-weight:500;font-size:var(--t-b);line-height:1.5;margin-top:clamp(12px,1.9vw,32px);opacity:.5}
 .card .go{top:calc(var(--p) - 5px);right:calc(var(--p) - 10px);z-index:3}
-.vis{position:relative;flex:1;margin-top:clamp(18px,2.7vw,46px)}
-.vis .stage{will-change:transform}
+.vis{position:relative;flex:1 0 auto;margin-top:clamp(18px,2.738vw,46px)}
 .ov{position:absolute;inset:0;pointer-events:none;border-radius:inherit;box-shadow:inset -50px -50px 50px 20px rgba(0,0,0,.03);z-index:4}
 .navyc{background:var(--navy);color:#fff}.lightc{background:var(--light)}.tealc{background:var(--teal);color:#fff}
 .navyc .bd,.tealc .bd{opacity:.7}.cA .bd{opacity:.5}
-/* bento animation primitives */
-.b-in{opacity:0;transform:translate3d(0,30px,0);transition:opacity .9s var(--e) var(--d,0s),transform 1.2s var(--e) var(--d,0s)}
+.b-in{opacity:0;transform:translate3d(0,26px,0);transition:opacity .8s var(--e) var(--d,0s),transform 1s var(--e) var(--d,0s)}
 .card.in .b-in{opacity:1;transform:none}
-.draw-x{clip-path:inset(0 100% 0 0);transition:clip-path .6s cubic-bezier(.65,0,.35,1) var(--d,0s)}
-.draw-y{clip-path:inset(0 0 100% 0);transition:clip-path 1.6s cubic-bezier(.65,0,.35,1) var(--d,0s)}
+.draw-x{clip-path:inset(0 100% 0 0);transition:clip-path .45s cubic-bezier(.65,0,.35,1) var(--d,0s)}
+.draw-y{clip-path:inset(0 0 100% 0);transition:clip-path 1s cubic-bezier(.65,0,.35,1) var(--d,0s)}
 .card.in .draw-x,.card.in .draw-y{clip-path:inset(0 0 0 0)}
-.graph{clip-path:inset(-10px 100% -10px -30px);transition:clip-path 2s cubic-bezier(.55,.05,.25,1) var(--d,0s)}
+.graph{clip-path:inset(-10px 100% -10px -30px);transition:clip-path 1.6s cubic-bezier(.45,.05,.3,1) var(--d,0s)}
 .card.in .graph{clip-path:inset(-10px -30px -10px -30px)}
-.ptp{opacity:0;transform:scale(.3);transition:opacity .4s ease var(--d,0s),transform .6s cubic-bezier(.34,1.56,.64,1) var(--d,0s)}
+.ptp{opacity:0;transform:scale(.3);transition:opacity .35s ease var(--d,0s),transform .55s cubic-bezier(.34,1.56,.64,1) var(--d,0s)}
 .card.in .ptp{opacity:1;transform:none}
-.behind{opacity:0;transform:translate3d(-20px,16px,0);transition:opacity 1s var(--e) var(--d,0s),transform 1.2s var(--e) var(--d,0s)}
+.behind{opacity:0;transform:translate3d(-20px,16px,0);transition:opacity .8s var(--e) var(--d,0s),transform 1s var(--e) var(--d,0s)}
 .card.in .behind{opacity:var(--o,1);transform:none}
-@media(max-width:999px){
- .bento,.bento .r2,.row{grid-template-columns:minmax(0,1fr)}
- .intro{grid-template-columns:1fr}
-}
+/* A: card groups */
+.ag .sh{position:absolute}
+.ag .ui{position:relative;width:445.735px;padding:22.785px 28.481px}
+/* --- mobile bento layouts (card narrower than 640px) --- */
+.mob .cA-c{display:none}
+.mob .ag .ui{width:410px!important}
+.mob .ag .sh{width:370px!important}
+.mob .g1{left:50px!important;top:228px!important}
+.mob .g2{left:90px!important;top:314px!important}
+.mob .g3{left:130px!important;top:400px!important}
+.mob .d-tip{left:50px!important;top:228px!important}
+.mob .d-graph{top:320px!important}
+.mob .d-pt{top:342px!important}
+.mob .k1{left:50px!important;top:440px!important}
+.mob .k2{left:272px!important;top:440px!important}
+.mob .k3{left:50px!important;top:575px!important}
+.mob .k4{left:272px!important;top:575px!important}
+.mob .d-diag{display:none}
+.mob .e-lap{transform:translate(5px,68px) scale(.72)!important;transform-origin:0 0}
+.mob .e-rec{left:230px!important;top:400px!important;width:280px!important}
+@media(max-width:999px){.row,.row.r2{grid-template-columns:minmax(0,1fr)}.intro{grid-template-columns:1fr;gap:20px}}
 
 /* ---------- 3-col lists ---------- */
-.list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:30px;row-gap:75px}
-.li{border-top:1px solid rgba(167,167,167,.5);padding-top:51px}
+.list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:30px;row-gap:clamp(50px,4.464vw,75px)}
+.li{border-top:1px solid rgba(167,167,167,.5);padding-top:clamp(36px,3.04vw,51px)}
 .li .ic{width:60px;height:60px;border-radius:50%;background:var(--cyan);position:relative}
 .li .ic img{position:absolute;left:12px;top:15px;width:36px;height:31px}
 .li .ic.raw{background:none}.li .ic.raw img{inset:0;width:60px;height:60px}
-.li h4{font-weight:500;font-size:var(--t-lg);line-height:1.5;margin-top:30px}
-.li p{color:var(--grey);margin-top:clamp(12px,1.2vw,20px);max-width:396px}
-@media(max-width:767px){.list{grid-template-columns:1fr;row-gap:50px}.li{padding-top:36px}.li h4{margin-top:24px}}
+.li h4{font-weight:500;font-size:var(--t-lg);line-height:1.5;margin-top:clamp(22px,1.786vw,30px)}
+.li p{color:var(--grey);margin-top:clamp(10px,1.2vw,20px);max-width:396px}
+@media(max-width:767px){.list{grid-template-columns:1fr;row-gap:44px}.li{padding-top:32px}}
 
 /* ---------- CTA ---------- */
-.cta{position:relative;background:var(--navy2);border-radius:4px;overflow:hidden;min-height:288px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:50px}
+.cta{position:relative;background:var(--navy2);border-radius:4px;overflow:hidden;min-height:288px;color:#fff;display:flex;flex-direction:column;padding:50px}
 .cta .img{position:absolute;left:44.12%;top:66%;transform:translateY(-50%);width:55.88%;aspect-ratio:827/491}
 .cta .img img{width:100%;height:100%;object-fit:cover;object-position:left center}
 .cta .fade{position:absolute;left:44.12%;top:0;bottom:0;width:25.7%;background:linear-gradient(to right,var(--navy2),rgba(38,42,66,0))}
@@ -179,36 +211,38 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .cta .h4{position:relative;max-width:373px;margin-top:clamp(30px,4.17vw,70px)}
 .cta .pill{position:absolute;right:59px;bottom:50px}
 .cta .pill:hover{background:#fff}
+@media(max-width:999px){.cta{padding:40px}.cta .pill{right:40px;bottom:40px}}
 @media(max-width:767px){
  .cta{padding:0;min-height:0}
  .cta .img{position:relative;left:0;top:0;transform:none;width:100%;aspect-ratio:16/10}
  .cta .img::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--navy2) 2%,rgba(38,42,66,0) 55%)}
  .cta .fade{display:none}
- .cta .body{padding:0 30px 30px;margin-top:-30px;position:relative}
- .cta .h4{margin-top:12px}
- .cta .pill{position:relative;right:auto;bottom:auto;width:100%;margin-top:28px}
+ .cta .body{padding:0 24px 24px;margin-top:-24px;position:relative}
+ .cta .h4{margin-top:10px}
+ .cta .pill{position:relative;right:auto;bottom:auto;width:100%;margin-top:24px}
+ .cta .pill:hover{transform:scale(1.03)}
 }
 
 /* ---------- CAROUSEL ---------- */
-.chead{display:flex;justify-content:space-between;align-items:center;padding-top:50px}
+.chead{display:flex;justify-content:space-between;align-items:center;padding-top:clamp(30px,2.976vw,50px)}
 .chead .k{font-weight:500;color:rgba(0,0,0,.5)}
-.car{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:30px;margin-top:clamp(36px,3.04vw,51px)}
+.car{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:30px;margin-top:clamp(30px,3.04vw,51px)}
 .ctext{display:flex;flex-direction:column;justify-content:space-between;padding-right:20px}
 .stack{display:grid}
 .stack>*{grid-area:1/1}
 .sl .h4{max-width:377px}
 .sl p{color:var(--grey);margin-top:20px;max-width:423px}
-.sl>*{opacity:0;transform:translate3d(0,22px,0);transition:opacity .35s ease,transform .5s var(--e)}
-.sl.on>*{opacity:1;transform:none;transition:opacity .9s var(--e) var(--d,0s),transform 1.1s var(--e) var(--d,0s)}
-.sl.on>:nth-child(2){--d:.1s}
+.sl>*{opacity:0;transform:translate3d(0,20px,0);transition:opacity .3s ease,transform .4s var(--e)}
+.sl.on>*{opacity:1;transform:none;transition:opacity .8s var(--e) var(--d,0s),transform 1s var(--e) var(--d,0s)}
+.sl.on>:nth-child(2){--d:.07s}
 .sl:not(.on){pointer-events:none}
-.sl.out>*{opacity:0;transform:translate3d(0,-14px,0);transition:opacity .35s ease,transform .45s ease}
+.sl.out>*{opacity:0;transform:translate3d(0,-12px,0);transition:opacity .3s ease,transform .4s ease}
 .arrows{display:flex;gap:10px;margin-top:40px}
 .arrows button{width:46px;height:46px;border-radius:50%;transition:transform .4s}
 .arrows button:hover{transform:scale(1.13)}
 .arrows .pv img{transform:rotate(180deg)}
 .cvis{grid-column:2/4;position:relative;aspect-ratio:977/637;border-radius:4px;overflow:hidden;background:var(--light)}
-.cvis img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s ease}
+.cvis img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease}
 .cvis img.ct{object-fit:contain;padding:6%}
 .cvis img.on{opacity:1}
 .cvis::after{content:"";position:absolute;inset:0;box-shadow:inset -10px 0 50px -40px rgba(0,0,0,.25);pointer-events:none}
@@ -216,73 +250,102 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .it{text-align:left;cursor:pointer}
 .it .pb{display:block;height:1px;background:rgba(167,167,167,.3);margin-bottom:40px;position:relative}
 .it .pb i{position:absolute;left:0;top:0;height:1px;width:0;background:#000}
-.it h4{font-weight:500;font-size:var(--t-lg);line-height:1.5;transition:opacity .3s}
+.it h4{font-weight:500;font-size:var(--t-lg);line-height:1.5}
 .it p{color:var(--grey);margin-top:10px}
 .cmob{display:none}
 @media(max-width:980px){
  .car,.items{display:none}
- .cmob{display:grid;gap:50px;margin-top:36px}
- .cmob .v{aspect-ratio:977/637;border-radius:4px;overflow:hidden;background:var(--light);position:relative}
+ .cmob{display:grid;row-gap:56px;margin-top:30px}
+ .cmob .v{aspect-ratio:1;border-radius:4px;overflow:hidden;background:var(--light);position:relative}
  .cmob .v img{width:100%;height:100%;object-fit:cover}
- .cmob .v img.ct{object-fit:contain;padding:6%}
- .cmob .h4{margin-top:28px}
- .cmob p{color:var(--grey);margin-top:14px}
+ .cmob .v img.ct{object-fit:contain;padding:10%}
+ .cmob .h4{margin-top:24px}
+ .cmob p{color:var(--grey);margin-top:12px}
 }
-@media(min-width:551px) and (max-width:980px){.cmob{grid-template-columns:1fr 1fr;column-gap:30px}}
+@media(min-width:600px) and (max-width:980px){.cmob{grid-template-columns:1fr 1fr;column-gap:30px}}
 
-/* ---------- BUILT TOGETHER ---------- */
-.built{display:grid;grid-template-columns:minmax(0,725fr) minmax(0,599fr);column-gap:10.54%;padding-top:50px}
-.eco{background:var(--light);border-radius:4px;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 20px;text-align:center;font-weight:500;font-size:clamp(15px,1.07vw,18px);line-height:1.35}
+/* ---------- IMAGE + TEXT (built to work together) ---------- */
+.built{display:grid;grid-template-columns:minmax(0,725fr) minmax(0,599fr);column-gap:10.54%;padding-top:clamp(30px,2.976vw,50px)}
+.eco-w{position:relative;background:var(--light);border-radius:4px;overflow:hidden}
+.eco{display:flex;flex-direction:column;align-items:center;text-align:center;font-weight:500;line-height:1.35}
+.eco-w .stage{width:725px;height:725px}
+.eco-w .stage .eco{position:absolute;left:0;right:0;top:68px;font-size:18px}
 .eco .lb span{display:block;color:rgba(0,0,0,.4)}
 .eco .nd{width:60px;height:60px;position:relative;margin:20px 0}
 .eco .nd img{position:absolute;left:-20px;top:-20px;width:100px;height:100px}
 .eco .vl{width:2px;height:40px;background:var(--cyan)}
-.eco .vl.d{transform-origin:top}
-.osc{background:#fff;border-radius:12px;filter:drop-shadow(0 15px 12px rgba(0,0,0,.05));padding:24px 24px 20px;width:min(500px,100%)}
+.osc{background:#fff;border-radius:12px;filter:drop-shadow(0 15px 12px rgba(0,0,0,.05));padding:24px 24px 20px;width:500px}
 .osc .n{font-size:20px;color:#262a42}
 .osc .m{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
-.osc .m div{background:var(--light);border-radius:8px;height:54px;display:grid;place-items:center;font-size:clamp(13px,.95vw,16px);color:#000;padding:0 6px}
+.osc .m div{background:var(--light);border-radius:8px;height:54px;display:grid;place-items:center;font-size:16px;color:#000;padding:0 6px}
 .btxt{display:flex;flex-direction:column}
-.btxt p{color:var(--grey);margin-top:30px}
+.btxt p{color:var(--grey);margin-top:clamp(20px,1.786vw,30px)}
 .chk{margin-top:auto;padding-top:40px;display:grid;gap:12px}
-.chk div{display:flex;align-items:center;gap:18px;color:#000}
-.chk img{width:15px;height:10px;flex:none}
+.chk div{display:flex;align-items:baseline;gap:18px;color:#000}
+.chk img{width:15px;height:10px;flex:none;transform:translateY(-2px)}
 @media(max-width:999px){
- .built{grid-template-columns:1fr;row-gap:40px}
- .eco{aspect-ratio:auto;order:2}
- .btxt{order:1}
- .chk{padding-top:30px}
+ .built{grid-template-columns:1fr;row-gap:32px}
+ .eco-w{height:auto!important;padding:28px 16px}
+ .eco-w .stage{position:static;transform:none!important;width:auto;height:auto}
+ .eco-w .stage .eco{position:static;font-size:14px}
+ .eco .nd{width:44px;height:44px;margin:12px 0}
+ .eco .nd img{left:-14.67px;top:-14.67px;width:73.33px;height:73.33px}
+ .eco .vl{height:24px}
+ .osc{width:min(420px,100%);padding:16px 14px 14px;border-radius:10px}
+ .osc .n{font-size:16px}
+ .osc .m{gap:8px;margin-top:14px}
+ .osc .m div{height:42px;font-size:13px;border-radius:6px;white-space:nowrap}
+}
+@media(max-width:420px){.osc .m div{font-size:12px;padding:0 4px}
+ .chk{padding-top:28px}
 }
 
 /* ---------- PRICING placeholder ---------- */
 .pricing{background:var(--light);border-radius:4px;aspect-ratio:1480/668;display:grid;place-items:center;font-weight:700}
 @media(max-width:767px){.pricing{aspect-ratio:4/3}}
 
-/* ---------- FOOTER (live site) ---------- */
+/* ---------- FOOTER (as live site) ---------- */
 .foot{background:var(--bar);color:#fff;margin-top:var(--sp);padding:clamp(50px,5.95vw,100px) 0 clamp(36px,3vw,50px)}
 .ft{display:flex;justify-content:space-between;align-items:center;gap:30px}
 .ft .h4{max-width:13em}
-.ob{border:1px solid rgba(255,255,255,.5);border-radius:40px;padding:20px 30px;font-size:var(--t-b);line-height:1;white-space:nowrap;transition:background .3s,color .3s}
-.ob:hover{background:#fff;color:var(--bar)}
-.fl{height:1px;background:rgba(255,255,255,.3);margin:clamp(40px,4.2vw,70px) 0 clamp(50px,5vw,80px)}
+.ob{border:1px solid rgba(255,255,255,.5);font-size:var(--t-b);padding:20px 30px}
+.ob:hover{border-color:#fff}
+.fl{height:1px;background:rgba(255,255,255,.3);margin:clamp(40px,4.2vw,70px) 0 clamp(44px,4.8vw,80px)}
 .fg{display:grid;grid-template-columns:2fr .9fr 1.1fr;gap:30px}
-.fg .lg2 img{width:142px;height:30px}
+.fg .lg2 img{width:143px;height:30px}
 .soc{display:flex;gap:10px;margin-top:clamp(36px,4vw,64px)}
-.soc a{width:44px;height:44px;border:1px solid rgba(255,255,255,.6);border-radius:50%;display:grid;place-items:center;transition:background .3s}
-.soc a:hover{background:rgba(255,255,255,.15)}
+.soc a{width:44px;height:44px;border:1px solid rgba(255,255,255,.6);border-radius:50%;display:grid;place-items:center;transition:background .3s,transform .4s}
+.soc a:hover{background:rgba(255,255,255,.12);transform:scale(1.1)}
 .soc img,.soc svg{width:18px;height:18px}
 .fcol{display:grid;gap:14px;align-content:start;font-size:clamp(15px,1.07vw,18px)}
-.fcol a{opacity:.9}.fcol a:hover{opacity:1;color:var(--cyan)}
+.fcol a{opacity:.9;transition:color .3s}.fcol a:hover{opacity:1;color:var(--cyan)}
 .fb{display:grid;grid-template-columns:2fr 2fr;gap:30px;margin-top:clamp(50px,5.5vw,90px);font-size:14px;opacity:.6}
 .fb nav{display:flex;flex-wrap:wrap;gap:6px 22px}
 .fb a:hover{text-decoration:underline}
 @media(max-width:767px){
- .ft{flex-direction:column;align-items:stretch}
- .ob{text-align:center}
+ .ft{flex-direction:column;align-items:stretch;gap:24px}
+ .ob{width:100%}
+ .ob:hover{transform:scale(1.03)}
  .fg{grid-template-columns:1fr 1fr}
- .fg>div:first-child{grid-column:1/-1;margin-bottom:20px}
- .fb{grid-template-columns:1fr}
+ .fg>div:first-child{grid-column:1/-1;margin-bottom:16px}
+ .fb{grid-template-columns:1fr;gap:16px}
 }
+
+/* bento inner UI */
+.kpi{width:204.043px;height:117.248px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;filter:drop-shadow(0 16.27px 12.943px rgba(0,0,0,.05))}
+.kpi div{display:flex;gap:6.091px;align-items:center;font-weight:500;font-size:14px;line-height:1.35;color:#707070;white-space:nowrap}
+.kpi img{width:12.182px;height:12.182px}
+.kpi b{font-weight:500;font-size:24px;line-height:1;letter-spacing:-.01em;color:rgba(0,0,0,.8)}
+.ans div{background:#fff;border:.466px solid #e2e2e1;border-radius:5.598px;padding:9.952px 12.44px;display:flex;gap:9.952px;align-items:center;font-weight:500;font-size:9.952px;line-height:1.35;color:rgba(0,0,0,.8);width:393.095px}
+.ans div.sel{border:.933px solid #17b3d4}
+.ans img{width:12.44px;height:12.44px}
+.proto{width:434.67px;background:#fff;border-radius:10px;display:flex;flex-direction:column;color:#000}
+.proto .dt{position:absolute;right:9.67px;top:10px;width:40px;height:40px;display:grid;place-items:center}
+.proto .dt img{width:20px;height:20px}
+.proto .ds{font-size:16px;line-height:1.35;color:#757575;width:346.667px;margin-top:9px}
+.proto .tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:16px}
+.proto .bt{display:flex;gap:10px}
+.proto .ins{background:var(--light);height:40px;padding:0 16px;border-radius:999px;display:flex;align-items:center;gap:6px;font-weight:500;font-size:14px;line-height:1;color:rgba(0,0,0,.8)}
 
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{transition-duration:0s!important;transition-delay:0s!important;animation:none!important}
@@ -296,34 +359,34 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 <!-- ================= NAV (as live site) ================= -->
 <header class="nav" id="nav">
- <div class="top">
+ <div class="top"><div class="in">
   <nav aria-label="Audience">
-   <a class="on" href="https://www.neurocaregroup.com/">Clinicians</a>
-   <a href="https://www.neurocaregroup.com/patients">Patients</a>
-   <a href="https://www.neurocaregroup.com/investors">Investors</a>
-   <a href="https://www.neurocaregroup.com/about">About us</a>
+   <a class="u on" href="https://www.neurocaregroup.com/">Clinicians</a>
+   <a class="u" href="https://www.neurocaregroup.com/patients">Patients</a>
+   <a class="u" href="https://www.neurocaregroup.com/investors">Investors</a>
+   <a class="u" href="https://www.neurocaregroup.com/about">About us</a>
   </nav>
   <div class="r">
-   <a href="https://academy.neurocaregroup.com/">Academy Login</a>
-   <a href="https://www.neurocaregroup.com/clinics">Find a clinic</a>
+   <a class="u" href="https://academy.neurocaregroup.com/">Academy Login</a>
+   <a class="u" href="https://www.neurocaregroup.com/clinics">Find a clinic</a>
    <span class="sep"></span>
-   <a class="lang" href="https://info.neurocaregroup.com/en/select-region"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.6 3.9 5.8 3.9 9.5s-1.3 6.9-3.9 9.5c-2.6-2.6-3.9-5.8-3.9-9.5s1.3-6.9 3.9-9.5z"/></svg>EN<svg width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="#fff" stroke-width="1.6"><path d="M1 1l4 4 4-4"/></svg></a>
+   <a class="lang" href="https://info.neurocaregroup.com/en/select-region"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="1.6"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.6 3.9 5.8 3.9 9.5s-1.3 6.9-3.9 9.5c-2.6-2.6-3.9-5.8-3.9-9.5s1.3-6.9 3.9-9.5z"/></svg>EN<svg width="10" height="6" viewBox="0 0 10 6" fill="none" stroke-width="1.6"><path d="M1 1l4 4 4-4"/></svg></a>
   </div>
- </div>
- <div class="main">
+ </div></div>
+ <div class="main"><div class="in">
   <a class="logo" href="https://www.neurocaregroup.com/" aria-label="neurocare home"><img src="assets/logo-dark.svg" alt="neurocare"></a>
   <nav class="links" aria-label="Main">
    <a href="https://www.neurocaregroup.com/our-platform">Our Platform</a>
    <a href="https://www.neurocaregroup.com/technology/">Technology</a>
    <a href="https://www.neurocaregroup.com/academy/">Academy</a>
   </nav>
-  <div class="ctas"><a class="o" href="https://www.neurocaregroup.com/contact">Request a quote</a><a class="c" href="https://www.neurocaregroup.com/contact">Contact</a></div>
+  <div class="ctas"><a class="cb o" href="https://www.neurocaregroup.com/contact">Request a quote</a><a class="cb c" href="https://www.neurocaregroup.com/contact">Contact</a></div>
   <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><i></i><i></i><i></i></button>
- </div>
+ </div></div>
  <div class="mpanel" id="mpanel">
   <div class="big"><a href="https://www.neurocaregroup.com/our-platform">Our Platform</a><a href="https://www.neurocaregroup.com/technology/">Technology</a><a href="https://www.neurocaregroup.com/academy/">Academy</a></div>
   <div class="small"><a href="https://www.neurocaregroup.com/">Clinicians</a><a href="https://www.neurocaregroup.com/patients">Patients</a><a href="https://www.neurocaregroup.com/investors">Investors</a><a href="https://www.neurocaregroup.com/about">About us</a><a href="https://academy.neurocaregroup.com/">Academy Login</a><a href="https://www.neurocaregroup.com/clinics">Find a clinic</a></div>
-  <div class="btns"><a class="o" href="https://www.neurocaregroup.com/contact">Request a quote</a><a class="c" href="https://www.neurocaregroup.com/contact">Contact</a></div>
+  <div class="btns"><a class="cb o" href="https://www.neurocaregroup.com/contact">Request a quote</a><a class="cb c" href="https://www.neurocaregroup.com/contact">Contact</a></div>
  </div>
 </header>
 
@@ -331,29 +394,25 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 <!-- ================= HERO (new) ================= -->
 <section class="hero">
  <p class="lab hl" style="--d:.05s">neurocare OS</p>
- <h1 class="hl" style="--d:.15s">Connected care. Simplified.</h1>
- <p class="sub hl" style="--d:.25s">One cloud-based platform to manage TMS devices, patients, treatments and clinical data across your entire practice.</p>
- <a class="pill hl" style="--d:.35s" href="#demo">Book a demo</a>
- <div class="hstage-w js-stage" data-w="1580" data-h="601" data-min=".34" data-fx="790">
+ <h1 class="hl" style="--d:.11s">Connected care. Simplified.</h1>
+ <p class="sub hl" style="--d:.17s">One cloud-based platform to manage TMS devices, patients, treatments and clinical data across your entire practice.</p>
+ <a class="cb pill hl" style="--d:.23s" href="#demo">Book a demo</a>
+ <div class="hstage-w js-stage" data-w="1580" data-h="601" data-min=".34" data-max="1.2" data-fx="790">
   <div class="stage">
-   <!-- photos -->
-   <div class="ab hl pop" style="--d:.75s;left:67.05px;top:25px;width:429.802px;height:294.721px"><div class="rot"><div class="photo" style="width:422.863px;height:284.293px;transform:rotate(-1.43deg)"><img src="assets/photo-left.jpg" alt="Patient receiving TMS treatment"></div></div></div>
-   <div class="ab hl pop" style="--d:.85s;left:1052.71px;top:289.23px;width:466.022px;height:360.338px"><div class="rot"><div class="photo" style="width:442.261px;height:327.455px;transform:rotate(4.39deg)"><img src="assets/photo-right.jpg" alt="Clinician operating a TMS device"></div></div></div>
-   <!-- laptop -->
-   <div class="ab hl up" style="--d:.45s;left:0;top:0;width:1580px;height:681px">
+   <div class="ab hl pop" style="--d:.5s;left:67.05px;top:25px;width:429.802px;height:294.721px"><div class="rot"><div class="photo" style="width:422.863px;height:284.293px;transform:rotate(-1.43deg)"><img src="assets/photo-left.jpg" alt="Patient receiving TMS treatment"></div></div></div>
+   <div class="ab hl pop" style="--d:.57s;left:1052.71px;top:289.23px;width:466.022px;height:360.338px"><div class="rot"><div class="photo" style="width:442.261px;height:327.455px;transform:rotate(4.39deg)"><img src="assets/photo-right.jpg" alt="Clinician operating a TMS device"></div></div></div>
+   <div class="ab hl up" style="--d:.3s;left:0;top:0;width:1580px;height:681px">
     <img class="ab" src="assets/screen.png" alt="" style="left:387.15px;top:78.84px;width:804.239px;height:522.33px">
     <img class="ab" src="assets/laptop.png" alt="neurocare OS patient journey builder on a laptop" style="left:266px;top:0;width:1047.529px;height:681px">
    </div>
-   <!-- PHQ-9 card -->
-   <div class="ab hl pop" style="--d:1.1s;left:1076.28px;top:124.07px;width:362.813px;height:143.993px">
+   <div class="ab hl pop" style="--d:.72s;left:1076.28px;top:124.07px;width:362.813px;height:143.993px">
     <div class="rot" style="inset:auto;left:15.25px;top:51.16px;width:302.994px;height:85.18px"><div class="sh" style="width:300.356px;height:73.528px;transform:rotate(2.23deg);box-shadow:0 4px 54px rgba(0,0,0,.25)"></div></div>
     <div class="rot"><div class="ui" style="width:358.095px;padding:18.305px 22.881px;border-radius:9.153px;transform:rotate(2.19deg);text-align:left;position:relative">
-     <div style="display:flex;justify-content:space-between"><div><p style="font-weight:500;font-size:16.017px;line-height:21.623px;color:#333">Patient Health Questionnaire-9</p><p style="font-size:13.729px;line-height:18.534px;color:#707070">PHQ-9</p></div><img src="assets/h-dots.svg" alt="" style="width:20.593px;height:20.593px;margin:8px 8px 0 0"></div>
-     <div style="display:flex;justify-content:space-between;align-items:flex-end;padding-top:18.305px"><p style="font-size:13.729px;line-height:18.534px;color:#707070">05/26/2026</p><span style="background:#f0f9f2;color:#148566;font-weight:500;font-size:16.017px;line-height:21.623px;padding:6.864px 13.729px;border-radius:9.153px">Completed</span></div>
+     <div class="row2"><div><p style="font-weight:500;font-size:16.017px;line-height:21.623px;color:#333">Patient Health Questionnaire-9</p><p style="font-size:13.729px;line-height:18.534px;color:#707070">PHQ-9</p></div><img src="assets/h-dots.svg" alt="" style="width:20.593px;height:20.593px;margin:8px 8px 0 0"></div>
+     <div class="row2" style="align-items:flex-end;padding-top:18.305px"><p style="font-size:13.729px;line-height:18.534px;color:#707070">05/26/2026</p><span style="background:#f0f9f2;color:#148566;font-weight:500;font-size:16.017px;line-height:21.623px;padding:6.864px 13.729px;border-radius:9.153px">Completed</span></div>
     </div></div>
    </div>
-   <!-- GAD-7 chart card -->
-   <div class="ab hl pop" style="--d:1s;left:129px;top:327.95px;width:395.81px;height:254.074px">
+   <div class="ab hl pop" style="--d:.64s;left:129px;top:327.95px;width:395.81px;height:254.074px">
     <div class="rot" style="inset:auto;left:33.36px;top:35.05px;width:341.743px;height:208.093px"><div class="sh" style="width:328.615px;height:183.364px;transform:rotate(-4.41deg);box-shadow:0 4.601px 62.112px rgba(0,0,0,.25)"></div></div>
     <div class="rot"><div class="ui" style="position:relative;width:379.25px;height:224.84px;border-radius:8.127px;transform:rotate(-4.53deg);text-align:left">
      <img class="ab" src="assets/h-grid.svg" alt="" style="left:41.73px;top:62.93px;width:317.207px;height:115.807px">
@@ -367,7 +426,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
       <span class="ab" style="left:78.56px;top:0;width:1.35px;height:7.6px;background:rgba(0,0,0,.1)"></span><span class="ab" style="left:159.84px;top:0;width:1.35px;height:7.6px;background:rgba(0,0,0,.1)"></span><span class="ab" style="left:241.1px;top:0;width:1.35px;height:7.6px;background:rgba(0,0,0,.1)"></span><span class="ab" style="left:322.37px;top:0;width:1.35px;height:7.6px;background:rgba(0,0,0,.1)"></span>
       <span class="ab" style="left:61.63px;top:13.6px;width:33.862px;text-align:center">08/11</span><span class="ab" style="left:142.9px;top:13.6px;width:33.862px;text-align:center">15/11</span><span class="ab" style="left:224.17px;top:13.6px;width:33.862px;text-align:center">22/11</span><span class="ab" style="left:305.44px;top:13.6px;width:33.862px;text-align:center">29/11</span>
      </div>
-     <div class="ab" style="left:13.54px;top:13.54px;width:345.388px;display:flex;justify-content:space-between;align-items:center">
+     <div class="ab row2" style="left:13.54px;top:13.54px;width:345.388px;align-items:center">
       <div style="display:flex;gap:3.806px;align-items:flex-start;font-weight:500;letter-spacing:-.01em"><span style="font-size:31.153px;line-height:1;color:rgba(0,0,0,.8)">6</span><span style="font-size:15.225px;line-height:1.3;color:#707070">/ 21</span></div>
       <span style="background:#f7f7f5;height:24.359px;padding:0 9.135px;border-radius:6.09px;display:flex;align-items:center;gap:7.612px;font-weight:500;font-size:10.657px;line-height:1;color:#707070"><img src="assets/h-tagdot.svg" alt="" style="width:7.612px;height:7.612px">GAD-7</span>
      </div>
@@ -378,11 +437,11 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 </section>
 
 <!-- ================= INTRO ================= -->
-<section class="wrap" style="margin-top:75px" data-reveal>
+<section class="wrap intro-s" data-reveal>
  <div class="rule rv"></div>
  <div class="intro">
-  <h2 class="h3 rv" style="--d:.08s">Everything<br>coming together</h2>
-  <p class="rv" style="--d:.16s">neurocare OS is easy-to-use, cloud-based platform that connects the patient journey, treatment workflows and clinical data in one environment. It reduces everyday complexity while giving your clinic the flexibility to integrate with EHR systems, add new evidence and expand into additional modalities over time.</p>
+  <h2 class="h3 rv" style="--d:.06s">Everything<br>coming together</h2>
+  <p class="rv" style="--d:.12s">neurocare OS is easy-to-use, cloud-based platform that connects the patient journey, treatment workflows and clinical data in one environment. It reduces everyday complexity while giving your clinic the flexibility to integrate with EHR systems, add new evidence and expand into additional modalities over time.</p>
  </div>
 </section>
 
@@ -390,95 +449,95 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 <section class="wrap sec" aria-label="Platform features">
  <div class="bento">
  <div class="row">
-  <!-- A -->
+  <!-- 1 -->
   <article class="card navyc" tabindex="0">
    <a class="go" aria-hidden="true"><img src="assets/arrow.svg" alt=""><img src="assets/arrow.svg" alt=""></a>
    <div class="txt"><h3>Your patient's full journey</h3><p class="bd" style="max-width:21.5em">Create personalized treatment journeys and manage every step, from intake to follow-up.</p></div>
-   <div class="vis js-stage" data-w="977" data-h="618" data-y="224" data-min=".55" data-fx="0"><div class="stage" style="width:977px;height:618px">
-    <div class="b-in" style="--d:.1s">
-     <div class="ab sh" style="left:70.23px;top:246.97px;width:406px;height:128px;box-shadow:0 30px 100px rgba(0,0,0,.15)"></div>
-     <div class="ab ui" style="left:50px;top:228px;width:445.735px;padding:22.785px 28.481px">
-      <div style="display:flex;justify-content:space-between"><div style="display:grid;gap:5.696px"><p class="t20">TMS Safety Check and Consent</p><p class="s16">Safety check and consent</p></div><img src="assets/b-dots1.svg" alt="" style="width:25.633px;height:25.633px;margin:10px 10px 0 0"></div>
-      <div style="display:flex;justify-content:space-between;align-items:flex-end;height:66.787px;padding-top:22.785px"><p class="s16">19/05</p><span class="bdg">Confirmed</span></div>
+   <div class="vis js-stage" data-w="977" data-h="618" data-mw="490" data-hm="610"><div class="stage" style="width:977px;height:618px">
+    <div class="ab ag g1 b-in" style="--d:.05s;left:50px;top:228px">
+     <div class="sh" style="left:20.23px;top:18.97px;width:406px;height:128px;box-shadow:0 30px 100px rgba(0,0,0,.15)"></div>
+     <div class="ui">
+      <div class="row2"><div style="display:grid;gap:5.696px"><p class="t20">TMS Safety Check and Consent</p><p class="s16">Safety check and consent</p></div><img src="assets/b-dots1.svg" alt="" style="width:25.633px;height:25.633px;margin:10px 10px 0 0"></div>
+      <div class="row2" style="align-items:flex-end;height:66.787px;padding-top:22.785px"><p class="s16">19/05</p><span class="bdg">Confirmed</span></div>
      </div>
     </div>
-    <img class="ab draw-x" src="assets/b-connector.svg" alt="" style="--d:.55s;left:506px;top:269px;width:81.52px;height:34.73px">
-    <div class="b-in" style="--d:.75s">
-     <div class="ab sh" style="left:286px;top:314px;width:406px;height:168px;box-shadow:0 30px 100px rgba(0,0,0,.25)"></div>
-     <div class="ab ui" style="left:266px;top:314px;width:445.735px;padding:22.785px 28.481px">
-      <div style="display:flex;justify-content:space-between"><div style="display:grid;gap:5.696px"><p class="t20">Depression FDA</p><p class="s16">Active protocol</p></div><img src="assets/b-dots2.svg" alt="" style="width:25.633px;height:25.633px;margin:10px 10px 0 0"></div>
-      <div style="display:flex;justify-content:space-between;align-items:flex-end;height:66.787px;padding-top:22.785px"><p class="s16">Active</p><span class="t20" style="background:var(--light);height:45.57px;display:flex;align-items:center;padding:0 17.089px;border-radius:8px;color:#707070;line-height:1">01/25 sessions</span></div>
+    <img class="ab draw-x cA-c" src="assets/b-connector.svg" alt="" style="--d:.3s;left:506px;top:269px;width:81.52px;height:34.73px">
+    <div class="ab ag g2 b-in" style="--d:.3s;left:266px;top:314px">
+     <div class="sh" style="left:20px;top:0;width:406px;height:168px;box-shadow:0 30px 100px rgba(0,0,0,.25)"></div>
+     <div class="ui">
+      <div class="row2"><div style="display:grid;gap:5.696px"><p class="t20">Depression FDA</p><p class="s16">Active protocol</p></div><img src="assets/b-dots2.svg" alt="" style="width:25.633px;height:25.633px;margin:10px 10px 0 0"></div>
+      <div class="row2" style="align-items:flex-end;height:66.787px;padding-top:22.785px"><p class="s16">Active</p><span class="t20" style="background:var(--light);height:45.57px;display:flex;align-items:center;padding:0 17.089px;border-radius:8px;color:#707070;line-height:1">01/25 sessions</span></div>
      </div>
     </div>
-    <img class="ab draw-x" src="assets/b-connector.svg" alt="" style="--d:1.2s;left:722px;top:355px;width:81.52px;height:34.73px">
-    <div class="b-in" style="--d:1.4s">
-     <div class="ab sh" style="left:502px;top:400px;width:406px;height:168px;box-shadow:0 30px 100px rgba(0,0,0,.25)"></div>
-     <div class="ab ui" style="left:482px;top:400px;width:445.735px;padding:22.785px 28.481px">
-      <div style="display:flex;justify-content:space-between"><div style="display:grid;gap:5.696px"><p class="t20">Patient Health Questionnaire-9</p><p class="s16">PHQ-9</p></div><img src="assets/b-dots3.svg" alt="" style="width:25.633px;height:25.633px;margin:10px 10px 0 0"></div>
-      <div style="display:flex;justify-content:space-between;align-items:flex-end;height:66.787px;padding-top:22.785px"><p class="s16">26/05</p><span class="bdg">Completed</span></div>
+    <img class="ab draw-x cA-c" src="assets/b-connector.svg" alt="" style="--d:.55s;left:722px;top:355px;width:81.52px;height:34.73px">
+    <div class="ab ag g3 b-in" style="--d:.55s;left:482px;top:400px">
+     <div class="sh" style="left:20px;top:0;width:406px;height:168px;box-shadow:0 30px 100px rgba(0,0,0,.25)"></div>
+     <div class="ui">
+      <div class="row2"><div style="display:grid;gap:5.696px"><p class="t20">Patient Health Questionnaire-9</p><p class="s16">PHQ-9</p></div><img src="assets/b-dots3.svg" alt="" style="width:25.633px;height:25.633px;margin:10px 10px 0 0"></div>
+      <div class="row2" style="align-items:flex-end;height:66.787px;padding-top:22.785px"><p class="s16">26/05</p><span class="bdg">Completed</span></div>
      </div>
     </div>
    </div></div>
   </article>
-  <!-- B -->
+  <!-- 2 -->
   <article class="card lightc" tabindex="0">
    <a class="go" aria-hidden="true"><img src="assets/arrow.svg" alt=""><img src="assets/arrow.svg" alt=""></a>
    <div class="txt"><h3>Connected across devices</h3><p class="bd" style="max-width:18.7em">Access patient &amp; treatment information across connected TMS devices.</p></div>
-   <div class="vis js-stage" data-w="472" data-h="618" data-y="224" data-max="1.15"><div class="stage" style="width:472px;height:618px">
-    <img class="ab draw-y" src="assets/b-vline.svg" alt="" style="--d:.2s;left:96px;top:276px;width:2px;height:242px">
+   <div class="vis js-stage" data-w="472" data-h="618" data-max="1.15"><div class="stage" style="width:472px;height:618px">
+    <img class="ab draw-y" src="assets/b-vline.svg" alt="" style="--d:.1s;left:96px;top:276px;width:2px;height:242px">
     <div class="ab b-in" style="--d:0s;left:65px;top:218px;width:602px;height:736px;overflow:hidden"><img src="assets/chair.png" alt="" style="position:absolute;top:0;left:-80.84%;width:180.96%;height:100%"></div>
-    <div class="ab ui drop b-in" style="--d:.15s;left:50px;top:228px;width:246px;height:100px;display:flex;align-items:center;gap:20px;padding:20px 24px"><img src="assets/monitor-circle.svg" alt="" style="width:46px;height:46px"><div style="display:grid;gap:5.696px"><p class="t20">neurocare OS</p><p class="s16">Connected</p></div></div>
-    <div class="ab ui drop b-in" style="--d:.75s;left:50px;top:348px;width:246px;height:100px;display:flex;align-items:center;gap:20px;padding:20px 24px"><img src="assets/check-circle.svg" alt="" style="width:46px;height:46px"><div style="display:grid;gap:5.696px"><p class="t20">TMS Room 1</p><p class="s16">Clinic 2</p></div></div>
-    <div class="ab ui drop b-in" style="--d:1.35s;left:50px;top:468px;width:246px;height:100px;display:flex;align-items:center;gap:20px;padding:20px 24px"><img src="assets/check-circle.svg" alt="" style="width:46px;height:46px"><div style="display:grid;gap:5.696px"><p class="t20">TMS Room 2</p><p class="s16">Clinic 2</p></div></div>
+    <div class="ab ui drop b-in" style="--d:.05s;left:50px;top:228px;width:246px;height:100px;display:flex;align-items:center;gap:20px;padding:20px 24px"><img src="assets/monitor-circle.svg" alt="" style="width:46px;height:46px"><div style="display:grid;gap:5.696px"><p class="t20">neurocare OS</p><p class="s16">Connected</p></div></div>
+    <div class="ab ui drop b-in" style="--d:.3s;left:50px;top:348px;width:246px;height:100px;display:flex;align-items:center;gap:20px;padding:20px 24px"><img src="assets/check-circle.svg" alt="" style="width:46px;height:46px"><div style="display:grid;gap:5.696px"><p class="t20">TMS Room 1</p><p class="s16">Clinic 2</p></div></div>
+    <div class="ab ui drop b-in" style="--d:.55s;left:50px;top:468px;width:246px;height:100px;display:flex;align-items:center;gap:20px;padding:20px 24px"><img src="assets/check-circle.svg" alt="" style="width:46px;height:46px"><div style="display:grid;gap:5.696px"><p class="t20">TMS Room 2</p><p class="s16">Clinic 2</p></div></div>
    </div></div>
   </article>
  </div>
  <div class="row r2">
-  <!-- C -->
+  <!-- 3 -->
   <article class="card tealc" tabindex="0">
    <a class="go" aria-hidden="true"><img src="assets/arrow.svg" alt=""><img src="assets/arrow.svg" alt=""></a>
    <div class="txt"><h3>Clinic-wide oversight</h3><p class="bd" style="max-width:18.7em">Keep track of your devices and treatment activity across all your clinic locations.</p></div>
-   <div class="vis js-stage" data-w="473" data-h="568" data-y="224" data-max="1.15"><div class="stage" style="width:473px;height:568px">
-    <div class="b-in" style="--d:.1s">
+   <div class="vis js-stage" data-w="473" data-h="568" data-max="1.15"><div class="stage" style="width:473px;height:568px">
+    <div class="b-in" style="--d:.05s">
      <span class="ab" style="left:50px;top:228px;height:52px;display:flex;align-items:center;padding:0 23.5px;border-radius:13px;background:#fff;color:#232841;font-weight:500;font-size:20px;line-height:1">Clinic 1</span>
      <span class="ab" style="left:169px;top:228px;height:52px;display:flex;align-items:center;padding:0 23.5px;border-radius:13px;background:#08708a;font-weight:500;font-size:20px;line-height:1">Clinic 2</span>
      <span class="ab" style="left:292px;top:228px;height:52px;display:flex;align-items:center;padding:0 23.5px;border-radius:13px;background:#08708a;font-weight:500;font-size:20px;line-height:1">Clinic 3</span>
     </div>
-    <div class="b-in" style="--d:.3s">
+    <div class="b-in" style="--d:.2s">
      <div class="ab sh" style="left:66.75px;top:300px;width:339.749px;height:168px;box-shadow:0 30px 100px rgba(0,0,0,.25)"></div>
      <div class="ab ui" style="left:50px;top:300px;width:373px;height:287px;padding:24px;display:flex;flex-direction:column;gap:24px;color:#000">
-      <div style="display:flex;justify-content:space-between;align-items:flex-start"><div style="display:grid;gap:12px"><p class="s16">TMS Sessions</p><p style="font-weight:500;font-size:24px;line-height:1;letter-spacing:-.01em;color:rgba(0,0,0,.8)">1502</p></div><span class="bdg">+ 12%</span></div>
+      <div class="row2" style="align-items:flex-start"><div style="display:grid;gap:12px"><p class="s16">TMS Sessions</p><p style="font-weight:500;font-size:24px;line-height:1;letter-spacing:-.01em;color:rgba(0,0,0,.8)">1502</p></div><span class="bdg">+ 12%</span></div>
       <img src="assets/b-line7.svg" alt="" style="width:100%;height:1px">
       <div style="display:grid;gap:12px">
-       <div style="display:flex;justify-content:space-between"><p class="s16">Active patients</p><p class="s16">275</p></div>
-       <div style="display:flex;justify-content:space-between"><p class="s16">Active protocols</p><p class="s16">48</p></div>
-       <div style="display:flex;justify-content:space-between"><p class="s16">Response rate</p><p class="s16">41%</p></div>
-       <div style="display:flex;justify-content:space-between"><p class="s16">Remission rate</p><p class="s16">62%</p></div>
+       <div class="row2"><p class="s16">Active patients</p><p class="s16">275</p></div>
+       <div class="row2"><p class="s16">Active protocols</p><p class="s16">48</p></div>
+       <div class="row2"><p class="s16">Response rate</p><p class="s16">41%</p></div>
+       <div class="row2"><p class="s16">Remission rate</p><p class="s16">62%</p></div>
       </div>
      </div>
     </div>
    </div></div>
    <div class="ov"></div>
   </article>
-  <!-- D -->
+  <!-- 4 -->
   <article class="card lightc" tabindex="0">
    <a class="go" aria-hidden="true"><img src="assets/arrow.svg" alt=""><img src="assets/arrow.svg" alt=""></a>
    <div class="txt"><h3>Personalised clinical decisions</h3><p class="bd" style="max-width:27.7em">Bring patient history, treatment progress and clinical data together to support informed treatment decisions.</p></div>
-   <div class="vis js-stage" data-w="977" data-h="568" data-y="224" data-min=".55" data-fx="977"><div class="stage" style="width:977px;height:568px">
-    <div class="ab graph" style="--d:.55s;left:-20.5px;top:335.5px;width:1005px;height:290px">
+   <div class="vis js-stage" data-w="977" data-h="568" data-mw="426" data-hm="742"><div class="stage" style="width:977px;height:568px">
+    <div class="ab graph d-graph" style="--d:.05s;left:-20.5px;top:335.5px;width:1005px;height:290px">
      <img class="ab" src="assets/chart-area.svg" alt="" style="left:0;top:1px;width:1005px;height:288px">
      <img class="ab" src="assets/chart-line.svg" alt="" style="left:9.5px;top:0;width:995.5px;height:149.5px">
     </div>
-    <img class="ab ptp" src="assets/chart-pt.svg" alt="" style="--d:1.2s;left:227px;top:358px;width:20px;height:20px">
-    <div class="ab ui b-in" style="--d:1.35s;left:118px;top:262px;padding:20.493px;border-radius:13.458px;display:flex;gap:32.788px;align-items:flex-start;filter:drop-shadow(0 21.896px 17.419px rgba(0,0,0,.05))">
+    <img class="ab ptp d-pt" src="assets/chart-pt.svg" alt="" style="--d:.45s;left:227px;top:358px;width:20px;height:20px">
+    <div class="ab ui b-in d-tip" style="--d:.55s;left:118px;top:262px;padding:20.493px;border-radius:13.458px;display:flex;gap:32.788px;align-items:flex-start;filter:drop-shadow(0 21.896px 17.419px rgba(0,0,0,.05))">
      <div style="display:flex;gap:5.759px;align-items:flex-start;font-weight:500;letter-spacing:-.01em;white-space:nowrap"><span style="font-size:33.672px;line-height:1;color:rgba(0,0,0,.8)">6</span><span style="font-size:23.034px;line-height:1.3;color:rgba(112,112,112,.6)">/ 21</span></div>
      <span style="background:var(--light);height:36.855px;padding:0 13.821px;border-radius:9.214px;display:flex;align-items:center;gap:11.517px;font-weight:500;font-size:16.124px;line-height:1;color:#707070"><img src="assets/b-tagdot.svg" alt="" style="width:11.517px;height:11.517px">GAD-7</span>
     </div>
-    <div class="ab ui b-in kpi" style="--d:0s;left:500.64px;top:224px"><div><span>iAPF (EC)</span><img src="assets/info.svg" alt=""></div><b>9.8 Hz</b></div>
-    <div class="ab ui b-in kpi" style="--d:.1s;left:722.96px;top:224px"><div><span>iAPF (EO)</span><img src="assets/info.svg" alt=""></div><b>9.5 Hz</b></div>
-    <div class="ab ui b-in kpi" style="--d:.2s;left:500.64px;top:359.52px"><div><span>Alpha Lability (EC)</span><img src="assets/info.svg" alt=""></div><b>0.18</b></div>
-    <div class="ab ui b-in kpi" style="--d:.3s;left:722.96px;top:359.52px"><div><span>Epochs Rejected (EC)</span><img src="assets/info.svg" alt=""></div><b>6%</b></div>
-    <div class="ab ui b-in" style="--d:.4s;left:501px;top:501px;width:426.36px;height:252.769px;overflow:hidden;box-shadow:0 16.27px 25.886px rgba(0,0,0,.05)">
+    <div class="ab ui b-in kpi k1" style="--d:.3s;left:500.64px;top:224px"><div><span>iAPF (EC)</span><img src="assets/info.svg" alt=""></div><b>9.8 Hz</b></div>
+    <div class="ab ui b-in kpi k2" style="--d:.37s;left:722.96px;top:224px"><div><span>iAPF (EO)</span><img src="assets/info.svg" alt=""></div><b>9.5 Hz</b></div>
+    <div class="ab ui b-in kpi k3" style="--d:.44s;left:500.64px;top:359.52px"><div><span>Alpha Lability (EC)</span><img src="assets/info.svg" alt=""></div><b>0.18</b></div>
+    <div class="ab ui b-in kpi k4" style="--d:.51s;left:722.96px;top:359.52px"><div><span>Epochs Rejected (EC)</span><img src="assets/info.svg" alt=""></div><b>6%</b></div>
+    <div class="ab ui b-in d-diag" style="--d:.58s;left:501px;top:501px;width:426.36px;height:252.769px;overflow:hidden;box-shadow:0 16.27px 25.886px rgba(0,0,0,.05)">
      <p class="ab" style="left:22.23px;top:25.23px;font-weight:500;font-size:20px;line-height:1.35;color:rgba(0,0,0,.8);white-space:nowrap">Diagnosis and Medication</p>
      <div class="ab" style="left:22px;top:74px;display:grid;gap:20px;justify-items:start">
       <div style="display:grid;gap:8px;justify-items:start"><span class="tg b">F33.1 - Major depressive disorder</span><span class="tg b">F41.9 - Anxiety disorder, unspecified</span><span class="tg b">F31.3 - other mixed anxiety disorders</span></div>
@@ -490,12 +549,12 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   </article>
  </div>
  <div class="row">
-  <!-- E -->
+  <!-- 5 -->
   <article class="card lightc" tabindex="0">
    <a class="go" aria-hidden="true"><img src="assets/arrow.svg" alt=""><img src="assets/arrow.svg" alt=""></a>
    <div class="txt"><h3>Integrated clinical tools</h3><p class="bd" style="max-width:25.75em">Share questionnaires with your patients and view all assessments and rating scales in one intuitive interface.</p></div>
-   <div class="vis js-stage" data-w="977" data-h="568" data-y="224" data-min=".55" data-fx="420"><div class="stage" style="width:977px;height:568px">
-    <div class="b-in" style="--d:.1s">
+   <div class="vis js-stage" data-w="977" data-h="568" data-mw="470" data-hm="620"><div class="stage" style="width:977px;height:568px">
+    <div class="b-in" style="--d:.05s"><div class="e-lap" style="position:absolute;left:0;top:0;width:977px;height:700px">
      <div class="ab" style="left:63.8px;top:221.88px;width:611.56px;height:416.834px;background:var(--light);overflow:hidden">
       <div class="ab ui" style="left:calc(50% + 3.38px);top:calc(50% + 12.36px);transform:translate(-50%,-50%);width:432.902px;padding:19.904px;border-radius:5.598px;filter:drop-shadow(0 14px 12px rgba(0,0,0,.06));display:flex;flex-direction:column;gap:19.904px">
        <div style="display:grid;gap:12.44px">
@@ -507,30 +566,30 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
          <div><img src="assets/radio.svg" alt="">Nearly every day</div>
         </div>
        </div>
-       <div style="display:flex;justify-content:space-between">
+       <div class="row2">
         <span style="border:.622px solid #e2e2e1;height:29.855px;padding:0 12.44px;border-radius:999px;display:flex;align-items:center;font-weight:500;font-size:8.708px;line-height:1;color:rgba(0,0,0,.9)">Previous</span>
         <span style="background:#03819c;height:29.855px;padding:0 12.44px 0 14.928px;border-radius:999px;display:flex;align-items:center;gap:4.976px;font-weight:500;font-size:8.708px;line-height:1;color:#fff">Next<img src="assets/chevron-right.svg" alt="" style="width:12.44px;height:12.44px"></span>
        </div>
       </div>
      </div>
      <img class="ab" src="assets/laptop.png" alt="" style="left:-29px;top:177px;width:796.799px;height:518px">
-    </div>
-    <div class="ab ui drop b-in" style="--d:.45s;left:620px;top:284px;width:307px;padding:20px 24px;display:flex;flex-direction:column;gap:20px">
+    </div></div>
+    <div class="ab ui drop b-in e-rec" style="--d:.3s;left:620px;top:284px;width:307px;padding:20px 24px;display:flex;flex-direction:column;gap:20px">
      <div style="display:flex;gap:20px;align-items:center"><img src="assets/check-circle.svg" alt="" style="width:46px;height:46px"><div style="display:grid;gap:4px"><p class="s16">Received</p><p class="t20">GAD-7 #2</p></div></div>
      <img src="assets/b-line6.svg" alt="" style="width:100%;height:1px">
-     <div style="display:grid;gap:8px"><div style="display:flex;justify-content:space-between"><p class="s16">Recorded</p><p class="s16">26/05</p></div><div style="display:flex;justify-content:space-between"><p class="s16">Completion</p><p class="s16">6 of 7</p></div></div>
+     <div style="display:grid;gap:8px"><div class="row2"><p class="s16">Recorded</p><p class="s16">26/05</p></div><div class="row2"><p class="s16">Completion</p><p class="s16">6 of 7</p></div></div>
     </div>
    </div></div>
    <div class="ov"></div>
   </article>
-  <!-- F -->
+  <!-- 6 -->
   <article class="card navyc" tabindex="0">
    <a class="go" aria-hidden="true"><img src="assets/arrow.svg" alt=""><img src="assets/arrow.svg" alt=""></a>
    <div class="txt"><h3>Protocol library</h3><p class="bd" style="max-width:18.7em">Access a growing library of treatment protocols within one central platform.</p></div>
-   <div class="vis js-stage" data-w="472" data-h="568" data-y="224" data-max="1.15"><div class="stage" style="width:472px;height:568px">
-    <div class="ab proto behind" style="--d:.85s;--o:.3;left:90px;top:224px;padding:20px;gap:32px"></div>
-    <div class="ab proto behind" style="--d:.55s;left:70px;top:240px;padding:20px;gap:32px;background:#bdbec6"></div>
-    <div class="ab proto b-in" style="--d:.1s;left:50px;top:256px;padding:24px;gap:24px"></div>
+   <div class="vis js-stage" data-w="472" data-h="568" data-max="1.15"><div class="stage" style="width:472px;height:568px">
+    <div class="ab proto behind" style="--d:.5s;--o:.3;left:90px;top:224px;padding:20px;gap:32px"></div>
+    <div class="ab proto behind" style="--d:.3s;left:70px;top:240px;padding:20px;gap:32px;background:#bdbec6"></div>
+    <div class="ab proto b-in" style="--d:.05s;left:50px;top:256px;padding:24px;gap:24px"></div>
    </div></div>
   </article>
  </div>
@@ -548,9 +607,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   <div class="img"><img src="assets/cta.jpg" alt="Clinician positioning a TMS coil on a patient"></div>
   <div class="fade"></div>
   <div class="body">
-   <p class="k rv" style="--d:.15s">Explore Neurocare OS</p>
-   <h2 class="h4 rv" style="--d:.25s">Everything you need to move forward</h2>
-   <a class="pill rv" style="--d:.35s" href="https://www.neurocaregroup.com/contact">Book a demo</a>
+   <p class="k rv" style="--d:.12s">Explore Neurocare OS</p>
+   <h2 class="h4 rv" style="--d:.18s">Everything you need to move forward</h2>
+   <a class="cb pill rv" style="--d:.24s" href="https://www.neurocaregroup.com/contact">Book a demo</a>
   </div>
  </div>
 </section>
@@ -559,40 +618,44 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 <section class="wrap sec" id="benefits" data-reveal>
  <div class="rule rv"></div>
  <div class="chead">
-  <p class="k rv" style="--d:.08s">Benefits</p>
-  <a class="tl rv" style="--d:.12s" href="https://www.neurocaregroup.com/contact">Book a demo<span class="ar"><img src="assets/c-arrow.svg" alt=""><img src="assets/c-arrow.svg" alt=""></span></a>
+  <p class="k rv" style="--d:.06s">Benefits</p>
+  <a class="tl rv" style="--d:.1s" href="https://www.neurocaregroup.com/contact">Book a demo<span class="ar"><img src="assets/c-arrow.svg" alt=""><img src="assets/c-arrow.svg" alt=""></span></a>
  </div>
- <div class="car rv" style="--d:.16s">
+ <div class="car rv" style="--d:.14s">
   <div class="ctext">
    <div class="stack" id="ctext"></div>
    <div class="arrows"><button class="pv" id="prev" aria-label="Previous benefit"><img src="assets/c-prev.svg" alt=""></button><button id="next" aria-label="Next benefit"><img src="assets/c-next.svg" alt=""></button></div>
   </div>
   <div class="cvis" id="cvis"></div>
  </div>
- <div class="items rv" style="--d:.24s" id="items"></div>
+ <div class="items rv" style="--d:.2s" id="items"></div>
  <div class="cmob" id="cmob"></div>
 </section>
 
-<!-- ================= BUILT TO WORK TOGETHER (existing + checkmarks) ================= -->
+<!-- ================= IMAGE + TEXT: BUILT TO WORK TOGETHER (existing + checkmarks) ================= -->
 <section class="wrap sec" data-reveal>
  <div class="rule rv"></div>
  <div class="built">
-  <div class="eco rv" style="--d:.1s">
-   <p class="lb">Connected treatment devices<span>Such as Apollo TMS</span></p>
-   <div class="nd"><img src="assets/w-tms.svg" alt=""></div>
-   <div class="vl"></div>
-   <div class="osc"><p class="n">Neurocare OS</p><div class="m"><div>Patient management</div><div>TMS management</div><div>EEG management</div><div>Patient companion</div></div></div>
-   <div class="vl"></div>
-   <div class="nd"><img src="assets/w-ehr.svg" alt=""></div>
-   <p class="lb">EHR integration<span>Compatible external systems</span></p>
+  <div class="eco-w js-stage rv" style="--d:.08s" data-w="725" data-h="725" data-max="1" data-mq="(min-width:1000px)">
+   <div class="stage">
+    <div class="eco">
+     <p class="lb">Connected treatment devices<span>Such as Apollo TMS</span></p>
+     <div class="nd"><img src="assets/w-tms.svg" alt=""></div>
+     <div class="vl"></div>
+     <div class="osc"><p class="n">Neurocare OS</p><div class="m"><div>Patient management</div><div>TMS management</div><div>EEG management</div><div>Patient companion</div></div></div>
+     <div class="vl"></div>
+     <div class="nd"><img src="assets/w-ehr.svg" alt=""></div>
+     <p class="lb">EHR integration<span>Compatible external systems</span></p>
+    </div>
+   </div>
   </div>
   <div class="btxt">
-   <h2 class="h3 rv" style="--d:.08s">Built to work together</h2>
-   <p class="rv" style="--d:.16s">From connected TMS devices to patient management and integrated clinical tools, neurocare OS brings everything together in one cloud-based platform. Designed to connect with compatible EHR systems and support additional treatment modalities, it can evolve alongside your practice without adding unnecessary complexity.</p>
+   <h2 class="h3 rv" style="--d:.06s">Built to work together</h2>
+   <p class="rv" style="--d:.12s">From connected TMS devices to patient management and integrated clinical tools, neurocare OS brings everything together in one cloud-based platform. Designed to connect with compatible EHR systems and support additional treatment modalities, it can evolve alongside your practice without adding unnecessary complexity.</p>
    <div class="chk">
-    <div class="rv" style="--d:.3s"><img src="assets/i-check.svg" alt="">One connected cloud platform</div>
-    <div class="rv" style="--d:.4s"><img src="assets/i-check.svg" alt="">Designed for EHR integration</div>
-    <div class="rv" style="--d:.5s"><img src="assets/i-check.svg" alt="">Ready for additional treatment modalities</div>
+    <div class="rv" style="--d:.2s"><img src="assets/i-check.svg" alt="">One connected cloud platform</div>
+    <div class="rv" style="--d:.27s"><img src="assets/i-check.svg" alt="">Designed for EHR integration</div>
+    <div class="rv" style="--d:.34s"><img src="assets/i-check.svg" alt="">Ready for additional treatment modalities</div>
    </div>
   </div>
  </div>
@@ -614,7 +677,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
  <div class="wrap">
   <div class="ft">
    <h2 class="h4 rv">Learn more about our best practice platform and clinics</h2>
-   <a class="ob rv" style="--d:.1s" href="https://www.neurocaregroup.com/newsletter-subscription">Subscribe to Newsletter</a>
+   <a class="cb ob rv" style="--d:.08s" href="https://www.neurocaregroup.com/newsletter-subscription">Subscribe to Newsletter</a>
   </div>
   <div class="fl"></div>
   <div class="fg">
@@ -638,25 +701,11 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
  </div>
 </footer>
 
-<style>
-.kpi{width:204.043px;height:117.248px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;filter:drop-shadow(0 16.27px 12.943px rgba(0,0,0,.05))}
-.kpi div{display:flex;gap:6.091px;align-items:center;font-weight:500;font-size:14px;line-height:1.35;color:#707070;white-space:nowrap}
-.kpi img{width:12.182px;height:12.182px}
-.kpi b{font-weight:500;font-size:24px;line-height:1;letter-spacing:-.01em;color:rgba(0,0,0,.8)}
-.ans div{background:#fff;border:.466px solid #e2e2e1;border-radius:5.598px;padding:9.952px 12.44px;display:flex;gap:9.952px;align-items:center;font-weight:500;font-size:9.952px;line-height:1.35;color:rgba(0,0,0,.8);width:393.095px}
-.ans div.sel{border:.933px solid #17b3d4}
-.ans img{width:12.44px;height:12.44px}
-.proto{width:434.67px;background:#fff;border-radius:10px;display:flex;flex-direction:column;color:#000}
-.proto .dt{position:absolute;right:9.67px;top:10px;width:40px;height:40px;display:grid;place-items:center}
-.proto .dt img{width:20px;height:20px}
-.proto .ds{font-size:16px;line-height:1.35;color:#757575;width:346.667px;margin-top:9px}
-.proto .tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:16px}
-.proto .bt{display:flex;gap:10px}
-.proto .ins{background:var(--light);height:40px;padding:0 16px;border-radius:999px;display:flex;align-items:center;gap:6px;font-weight:500;font-size:14px;line-height:1;color:rgba(0,0,0,.8)}
-</style>
-
 <script>
 {
+/* ---------- CTA label roll (live: norText / HoverText) ---------- */
+document.querySelectorAll('.cb').forEach(b=>{const t=b.textContent.trim();b.innerHTML=`<span class="rl"><span class="nt">${t}</span><span class="ht" aria-hidden="true">${t}</span></span>`});
+
 /* ---------- data-driven bits ---------- */
 const proto=`<div><p class="t20">iTBS</p><p class="ds">Protocol for Depression consisting of 20 sessions, 6 mins each over the same day.<br>Focus on Left DLPFC.</p><div class="tags"><span class="tg b">Depression</span><span class="tg b">FDA-cleared</span><span class="tg b">MDR-cleared</span></div></div><span class="dt"><img src="assets/dots.svg" alt=""></span><div class="bt"><span class="ins">Installed<img src="assets/mark.svg" alt="" style="width:20px;height:20px"></span><img src="assets/stars.svg" alt="" style="width:78px;height:40px"></div>`;
 document.querySelectorAll('.proto').forEach(p=>p.innerHTML=proto);
@@ -668,7 +717,7 @@ const list2=[
  {t:'HIPAA compliant',p:'Keep sensitive patient information protected in accordance with US healthcare data privacy and security requirements.',i:'i-hipaa'},
  {t:'GDPR compliant',p:'Keep personal and clinical data protected in accordance with European data protection and privacy regulations.',i:'i-gdpr'}
 ].map(x=>({...x,ic:`<div class="ic raw"><img src="assets/${x.i}.svg" alt=""></div>`}));
-const li=(a)=>a.map((x,i)=>`<div class="li rv" style="--d:${(i%3)*.1+Math.floor(i/3)*.15}s">${x.ic}<h4>${x.t}</h4><p>${x.p}</p></div>`).join('');
+const li=a=>a.map((x,i)=>`<div class="li rv" style="--d:${(i%3)*.08+Math.floor(i/3)*.12}s">${x.ic}<h4>${x.t}</h4><p>${x.p}</p></div>`).join('');
 document.getElementById('list1').innerHTML=li(list1);
 document.getElementById('list2').innerHTML=li(list2);
 
@@ -682,15 +731,15 @@ const ct=document.getElementById('ctext'),cv=document.getElementById('cvis'),its
 ct.innerHTML=slides.map((s,i)=>`<div class="sl${i?'':' on'}" aria-hidden="${i?'true':'false'}"><h2 class="h4">${s.h}</h2><p>${s.p}</p></div>`).join('');
 cv.innerHTML=slides.map((s,i)=>`<img class="${s.fit}${i?'':' on'}" src="${s.img}" alt="">`).join('');
 its.innerHTML=slides.map((s,i)=>`<button class="it${i?'':' on'}" data-i="${i}"><span class="pb"><i></i></span><h4>${s.t}</h4><p>${s.s}</p></button>`).join('');
-cm.innerHTML=slides.map((s,i)=>`<div class="rv" style="--d:${i*.1}s"><div class="v"><img class="${s.fit}" src="${s.img}" alt=""></div><h3 class="h4">${s.h}</h3><p>${s.p}</p></div>`).join('');
+cm.innerHTML=slides.map((s,i)=>`<div class="rv" style="--d:${i*.08}s"><div class="v"><img class="${s.fit}" src="${s.img}" alt=""></div><h3 class="h4">${s.h}</h3><p>${s.p}</p></div>`).join('');
 const DUR=6000;let cur=0,auto=true,timer=0,started=false;
 const bars=[...its.querySelectorAll('.pb i')],sls=[...ct.children],ims=[...cv.children],btn=[...its.children];
 const fill=(i,ms)=>{bars.forEach((b,j)=>{b.style.transition='none';b.style.width=j===i&&!ms?'100%':'0'});if(ms){void bars[i].offsetWidth;bars[i].style.transition=`width ${ms}ms linear`;bars[i].style.width='100%'}};
 function go(n){
  n=(n+slides.length)%slides.length;if(n===cur)return;
  const old=sls[cur];old.classList.add('out');old.classList.remove('on');old.setAttribute('aria-hidden','true');
- setTimeout(()=>old.classList.remove('out'),400);
- setTimeout(()=>{sls[n].classList.add('on');sls[n].setAttribute('aria-hidden','false')},260);
+ setTimeout(()=>old.classList.remove('out'),350);
+ setTimeout(()=>{sls[n].classList.add('on');sls[n].setAttribute('aria-hidden','false')},220);
  ims[cur].classList.remove('on');ims[n].classList.add('on');
  btn[cur].classList.remove('on');btn[n].classList.add('on');
  cur=n;
@@ -702,23 +751,44 @@ document.getElementById('prev').onclick=()=>{stop();go(cur-1);fill(cur,0)};
 btn.forEach(b=>b.onclick=()=>{stop();go(+b.dataset.i);fill(cur,0)});
 addEventListener('keydown',e=>{if(!document.getElementById('benefits').matches(':hover'))return;if(e.key==='ArrowRight')document.getElementById('next').click();if(e.key==='ArrowLeft')document.getElementById('prev').click()});
 
-/* ---------- stage scaling (hero + bento) ---------- */
+/* ---------- stage scaling (hero, bento, diagram) ---------- */
 const stages=[...document.querySelectorAll('.js-stage')];
 function fit(el){
- const W=el.clientWidth,w=+el.dataset.w,h=+el.dataset.h,y=+(el.dataset.y||0),mn=+(el.dataset.min||0),fx=+(el.dataset.fx||0);
- const mx=+(el.dataset.max||99),s=Math.min(Math.max(W/w,mn),mx),sw=w*s;
- let tx=0;if(sw>W+1)tx=Math.min(0,Math.max(W-sw,W/2-fx*s));
- const st=el.firstElementChild;st.style.transform=`translate(${tx}px,${-y*s}px) scale(${s})`;
- el.style.minHeight=((h-y)*s)+'px';
+ const st=el.firstElementChild;
+ if(el.dataset.mq&&!matchMedia(el.dataset.mq).matches){st.style.transform='';el.style.height='';return}
+ const W=el.clientWidth,w=+el.dataset.w,mn=+(el.dataset.min||0),mx=+(el.dataset.max||99),card=el.closest('.card');
+ let s,tx=0,ty=0,h=+el.dataset.h;
+ if(card){
+  /* bento: align design x=50 with the card's text padding; on small cards use the mobile layout */
+  const mob=card.clientWidth<640&&!!el.dataset.mw;card.classList.toggle('mob',mob);
+  const pad=parseFloat(getComputedStyle(card.querySelector('.txt')).paddingLeft);
+  if(mob){s=Math.min(mx,(W-2*pad)/+el.dataset.mw);h=+el.dataset.hm}
+  else if(card.clientWidth<640){s=Math.min(mx,(W-2*pad)/(w-100))}
+  else s=Math.min(mx,W/w);
+  tx=pad-50*s;ty=-224*s;
+  el.style.height=((h-224)*s)+'px';
+ }else{
+  s=Math.min(mx,Math.max(W/w,mn));const sw=w*s;
+  if(sw>W+1){const fx=+(el.dataset.fx||0);tx=Math.min(0,Math.max(W-sw,W/2-fx*s))}else tx=(W-sw)/2;
+  el.style.height=(h*s)+'px';
+ }
+ st.style.transform=`translate(${tx}px,${ty}px) scale(${s})`;
 }
-const ro=new ResizeObserver(es=>es.forEach(e=>fit(e.target)));stages.forEach(s=>{fit(s);ro.observe(s)});
+/* make text blocks in a bento row equal height so visuals start on one line */
+function rows(){document.querySelectorAll('.row').forEach(r=>{const t=[...r.querySelectorAll('.txt')];t.forEach(x=>x.style.minHeight='');if(innerWidth<1000)return;const m=Math.max(...t.map(x=>x.offsetHeight));t.forEach(x=>x.style.minHeight=m+'px')})}
+const ro=new ResizeObserver(es=>{rows();es.forEach(e=>fit(e.target))});
+rows();stages.forEach(s=>{fit(s);ro.observe(s)});
+addEventListener('resize',()=>{rows();stages.forEach(fit)});
 
 /* ---------- reveals ---------- */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.classList.add('in');io.unobserve(t);if(t.id==='benefits'&&!started){started=true;setTimeout(tick,900)}}),{threshold:.18,rootMargin:'0px 0px -6% 0px'});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.classList.add('in');io.unobserve(t);if(t.id==='benefits'&&!started){started=true;setTimeout(tick,800)}}),{threshold:.18,rootMargin:'0px 0px -6% 0px'});
 document.querySelectorAll('[data-reveal],.card').forEach(el=>io.observe(el));
 
+/* buttons: once their reveal has finished, switch to the quick hover transition */
+addEventListener('transitionend',e=>{const t=e.target;if(t.classList&&t.classList.contains('cb')&&e.propertyName==='opacity')t.classList.add('done')});
+
 /* hero: play on load */
-const startHero=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.classList.add('ld')));
+const startHero=()=>setTimeout(()=>document.documentElement.classList.add('ld'),30);
 if(document.fonts&&document.fonts.ready){Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,800))]).then(startHero)}else startHero();
 
 /* mobile menu */
