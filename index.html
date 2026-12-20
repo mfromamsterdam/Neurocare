@@ -242,9 +242,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .arrows button:hover{transform:scale(1.13)}
 .arrows .pv img{transform:rotate(180deg)}
 .cvis{grid-column:2/4;position:relative;aspect-ratio:977/637;border-radius:4px;overflow:hidden;background:var(--light)}
-.cvis img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease}
-.cvis img.ct{object-fit:contain;padding:6%}
-.cvis img.on{opacity:1}
+.cvis .sc{position:absolute;inset:0;opacity:0;transition:opacity .9s ease}
+.cvis .sc.on{opacity:1}
 .cvis::after{content:"";position:absolute;inset:0;box-shadow:inset -10px 0 50px -40px rgba(0,0,0,.25);pointer-events:none}
 .items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:30px;margin-top:50px}
 .it{text-align:left;cursor:pointer}
@@ -257,8 +256,6 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
  .car,.items{display:none}
  .cmob{display:grid;row-gap:56px;margin-top:30px}
  .cmob .v{aspect-ratio:1;border-radius:4px;overflow:hidden;background:var(--light);position:relative}
- .cmob .v img{width:100%;height:100%;object-fit:cover}
- .cmob .v img.ct{object-fit:contain;padding:10%}
  .cmob .h4{margin-top:24px}
  .cmob p{color:var(--grey);margin-top:12px}
 }
@@ -701,6 +698,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
  </div>
 </footer>
 
+<script src="car-anim.js"></script>
 <script>
 {
 /* ---------- CTA label roll (live: norText / HoverText) ---------- */
@@ -723,16 +721,27 @@ document.getElementById('list2').innerHTML=li(list2);
 
 /* ---------- carousel ---------- */
 const slides=[
- {h:'Make everyday treatment workflows simpler.',p:'Create treatment journeys from ready-to-use templates, bring relevant clinical information together and manage every step in one place. Less manual preparation and less switching between disconnected systems.',img:'assets/hub.png',fit:'',t:'Connected devices',s:'All your devices in one place.'},
- {h:'Care that moves with your clinic.',p:'Access patient and treatment information from any connected device, so your team can pick up where the last session left off.',img:'assets/chair.png',fit:'ct',t:'Greater flexibility',s:"Care that isn't tied to a single device."},
- {h:'Spend less time on admin.',p:'Questionnaires, reports and session records update automatically, so more of your day goes to your patients.',img:'assets/screen.png',fit:'ct',t:'Simplify workflows',s:'Less time spent on manual tasks.'}
+ {h:'Make everyday treatment workflows simpler.',p:'Create treatment journeys from ready-to-use templates, bring relevant clinical information together and manage every step in one place. Less manual preparation and less switching between disconnected systems.',a:'orbit',t:'Connected devices',s:'All your devices in one place.'},
+ {h:'Care that moves with your clinic.',p:'Access patient and treatment information from any connected device, so your team can pick up where the last session left off.',a:'connect',t:'Greater flexibility',s:"Care that isn't tied to a single device."},
+ {h:'Spend less time on admin.',p:'Questionnaires, reports and session records update automatically, so more of your day goes to your patients.',a:'phases',t:'Simplify workflows',s:'Less time spent on manual tasks.'}
 ];
 const ct=document.getElementById('ctext'),cv=document.getElementById('cvis'),its=document.getElementById('items'),cm=document.getElementById('cmob');
 ct.innerHTML=slides.map((s,i)=>`<div class="sl${i?'':' on'}" aria-hidden="${i?'true':'false'}"><h2 class="h4">${s.h}</h2><p>${s.p}</p></div>`).join('');
-cv.innerHTML=slides.map((s,i)=>`<img class="${s.fit}${i?'':' on'}" src="${s.img}" alt="">`).join('');
+cv.innerHTML=slides.map((s,i)=>`<div class="sc${i?'':' on'}" role="img" aria-label="${s.t}"></div>`).join('');
 its.innerHTML=slides.map((s,i)=>`<button class="it${i?'':' on'}" data-i="${i}"><span class="pb"><i></i></span><h4>${s.t}</h4><p>${s.s}</p></button>`).join('');
-cm.innerHTML=slides.map((s,i)=>`<div class="rv" style="--d:${i*.08}s"><div class="v"><img class="${s.fit}" src="${s.img}" alt=""></div><h3 class="h4">${s.h}</h3><p>${s.p}</p></div>`).join('');
-const DUR=6000;let cur=0,auto=true,timer=0,started=false;
+cm.innerHTML=slides.map((s,i)=>`<div class="rv" style="--d:${i*.08}s"><div class="v" role="img" aria-label="${s.t}"></div><h3 class="h4">${s.h}</h3><p>${s.p}</p></div>`).join('');
+/* animated visuals: one scene per slide (desktop 977x637, mobile square) */
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const play=[];
+const mk=(box,key,sq)=>{const sc=CarAnim[key](sq);box.appendChild(sc.svg);const o={sc,t0:null};if(RM)sc.render(sc.loop?0:sc.dur);play.push(o);return o};
+const dsk=slides.map((s,i)=>mk(cv.children[i],s.a,false));
+const mob=slides.map((s,i)=>mk(cm.children[i].querySelector('.v'),s.a,true));
+const startScene=o=>{if(!RM){o.t0=performance.now();o.sc.render(0)}};
+const loop=now=>{for(const o of play){if(o.t0==null)continue;let t=(now-o.t0)/1000;if(!o.sc.loop&&t>o.sc.dur){t=o.sc.dur;o.sc.render(t);o.t0=null;continue}o.sc.render(t)}requestAnimationFrame(loop)};
+requestAnimationFrame(loop);
+const mio=new IntersectionObserver(es=>es.forEach(e=>{const o=mob[+e.target.dataset.k];if(e.isIntersecting){if(o.t0==null&&!o.done){o.done=!o.sc.loop;startScene(o)}}else if(o.sc.loop)o.t0=null}),{threshold:.4});
+mob.forEach((o,k)=>{const v=cm.children[k].querySelector('.v');v.dataset.k=k;mio.observe(v)});
+const DUR=7000;let cur=0,auto=true,timer=0,started=false;
 const bars=[...its.querySelectorAll('.pb i')],sls=[...ct.children],ims=[...cv.children],btn=[...its.children];
 const fill=(i,ms)=>{bars.forEach((b,j)=>{b.style.transition='none';b.style.width=j===i&&!ms?'100%':'0'});if(ms){void bars[i].offsetWidth;bars[i].style.transition=`width ${ms}ms linear`;bars[i].style.width='100%'}};
 function go(n){
@@ -740,7 +749,7 @@ function go(n){
  const old=sls[cur];old.classList.add('out');old.classList.remove('on');old.setAttribute('aria-hidden','true');
  setTimeout(()=>old.classList.remove('out'),350);
  setTimeout(()=>{sls[n].classList.add('on');sls[n].setAttribute('aria-hidden','false')},220);
- ims[cur].classList.remove('on');ims[n].classList.add('on');
+ ims[cur].classList.remove('on');ims[n].classList.add('on');startScene(dsk[n]);{const pv=dsk[cur];setTimeout(()=>{if(dsk[cur]!==pv)pv.t0=null},950)}
  btn[cur].classList.remove('on');btn[n].classList.add('on');
  cur=n;
 }
@@ -781,7 +790,7 @@ rows();stages.forEach(s=>{fit(s);ro.observe(s)});
 addEventListener('resize',()=>{rows();stages.forEach(fit)});
 
 /* ---------- reveals ---------- */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.classList.add('in');io.unobserve(t);if(t.id==='benefits'&&!started){started=true;setTimeout(tick,800)}}),{threshold:.18,rootMargin:'0px 0px -6% 0px'});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.classList.add('in');io.unobserve(t);if(t.id==='benefits'&&!started){started=true;startScene(dsk[0]);setTimeout(tick,800)}}),{threshold:.18,rootMargin:'0px 0px -6% 0px'});
 document.querySelectorAll('[data-reveal],.card').forEach(el=>io.observe(el));
 
 /* buttons: once their reveal has finished, switch to the quick hover transition */
