@@ -1,0 +1,13 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 1171276351">
+<circle id="Ellipse 30" cx="50" cy="50" r="40" fill="#262A42" stroke-width="20" stroke="#F7F7F5"/>
+<g id="Apollo-Console 1" clip-path="url(#clip0_0_2340)">
+<path id="Vector" d="M49 46.4365V50.9365M44.5 41.4365H53.5C54.5 41.4365 55 41.9365 55 42.9365V44.9365C55 45.9365 54.5 46.4365 53.5 46.4365H44.5C43.5 46.4365 43 45.9365 43 44.9365V42.9365C43 41.9365 43.5 41.4365 44.5 41.4365ZM45 59.4365L48.9 56.9365C49.6333 56.4699 49.6333 56.0032 48.9 55.5365L44 52.7365C42.5 52.0765 43.3 50.1965 45 50.5365L55.2 51.9365C56.4 52.1365 57 52.8699 57 54.1365V59.4365H45Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_0_2340">
+<rect width="20" height="20" fill="white" transform="translate(40 40.4365)"/>
+</clipPath>
+</defs>
+</svg>
