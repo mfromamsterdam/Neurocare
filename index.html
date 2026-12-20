@@ -302,9 +302,44 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
  .chk{padding-top:28px}
 }
 
-/* ---------- PRICING placeholder ---------- */
-.pricing{background:var(--light);border-radius:4px;aspect-ratio:1480/668;display:grid;place-items:center;font-weight:700}
-@media(max-width:767px){.pricing{aspect-ratio:4/3}}
+/* ---------- PRICING ---------- */
+.price{position:relative;background:var(--navy);color:#fff;border-radius:4px;overflow:hidden;container-type:inline-size;aspect-ratio:1480/668;display:flex}
+.price .pc{position:relative;z-index:2;width:47%;padding:clamp(28px,3.378cqw,50px);padding-right:0;display:flex;flex-direction:column}
+.price h2{font-weight:700;font-size:clamp(34px,4.054cqw,60px);line-height:1.1;max-width:7.8em}
+.price ul{list-style:none;margin:clamp(24px,3.65cqw,54px) 0 0;padding:0;display:grid;gap:12px}
+.price li{display:flex;align-items:baseline;gap:20px;color:rgba(255,255,255,.6)}
+.price li img{width:15px;height:10px;flex:none;transform:translateY(-2px)}
+.price .pb2{margin-top:auto;padding-top:40px;display:flex;align-items:flex-end;gap:clamp(20px,6.1cqw,90px)}
+.price .pb2>div{flex:none}
+.price .amt{display:flex;align-items:baseline;gap:16px}
+.price .amt b{font-weight:400;font-size:clamp(56px,6.081cqw,90px);line-height:.9;letter-spacing:-.01em}
+.price .amt span,.price .note{color:rgba(255,255,255,.6)}
+.price .note{margin-top:clamp(14px,1.6cqw,24px)}
+.price .pill{flex:none}
+.price .pill:hover{background:#fff}
+.price .lap{position:absolute;left:46.82%;top:calc(29/1480*100cqw);width:75.77%;aspect-ratio:1121.364/729;z-index:1}
+.price .lap img{position:absolute}
+.price .lap .scr{left:11.57%;top:11.58%;width:76.77%;height:76.7%}
+.price .lap .frm{inset:0;width:100%;height:100%}
+.hw{display:flex;align-items:baseline;gap:20px;margin-top:50px}
+.hw b{font-weight:500}
+.hw span{color:var(--grey)}
+.hw .tl{margin-left:auto}
+@media(max-width:1199px){
+ .price{flex-direction:column;aspect-ratio:auto}
+ .price .pc{width:auto;padding-right:clamp(28px,3.378cqw,50px)}
+ .price h2{max-width:none}
+ /* laptop sits under the content, centred, cropped above its bottom bar */
+ .price .lap{position:relative;left:auto;top:auto;width:150%;margin:8px 0 -18% -25%}
+ .price .lapw{overflow:hidden;padding-top:4px}
+}
+@media(max-width:767px){
+ .price .pb2{flex-direction:column;align-items:stretch;gap:24px}
+ .price .pill{width:100%}
+ .price .pill:hover{transform:scale(1.03)}
+ .hw{flex-direction:column;gap:4px;margin-top:32px}
+ .hw .tl{margin:14px 0 0}
+}
 
 /* ---------- FOOTER (as live site) ---------- */
 .foot{background:var(--bar);color:#fff;margin-top:var(--sp);padding:clamp(50px,5.95vw,100px) 0 clamp(36px,3vw,50px)}
@@ -685,9 +720,28 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
  <div class="list" id="list2"></div>
 </section>
 
-<!-- ================= PRICING (placeholder in design) ================= -->
-<section class="wrap sec" data-reveal>
- <div class="pricing rv">Pricing</div>
+<!-- ================= PRICING (new) ================= -->
+<section class="wrap sec" id="pricing" data-reveal>
+ <div class="price rv">
+  <div class="pc">
+   <h2 class="rv" style="--d:.1s">One plan for TMS and EEG</h2>
+   <ul>
+    <li class="rv" style="--d:.18s"><img src="assets/i-check.svg" alt="">All TMS and EEG features</li>
+    <li class="rv" style="--d:.24s"><img src="assets/i-check.svg" alt="">Integrated questionnaires</li>
+    <li class="rv" style="--d:.3s"><img src="assets/i-check.svg" alt="">Onboarding and training materials</li>
+   </ul>
+   <div class="pb2">
+    <div class="rv" style="--d:.38s"><p class="amt"><b>$399</b><span>/ month</span></p><p class="note">Cancel anytime after your 6-month trial.</p></div>
+    <a class="cb pill rv" style="--d:.46s" href="https://www.neurocaregroup.com/contact">Book a demo</a>
+   </div>
+  </div>
+  <div class="lapw"><div class="lap rv" style="--d:.2s"><img class="scr" src="assets/screen.png" alt=""><img class="frm" src="assets/laptop.png" alt="neurocare OS on a laptop"></div></div>
+ </div>
+ <div class="hw">
+  <b class="rv" style="--d:.1s">Need hardware too?</b>
+  <span class="rv" style="--d:.16s">Bundle neurocare OS with a TMS or EEG device.</span>
+  <a class="tl rv" style="--d:.22s" href="https://www.neurocaregroup.com/contact">Ask about bundles<span class="ar"><img src="assets/c-arrow.svg" alt=""><img src="assets/c-arrow.svg" alt=""></span></a>
+ </div>
 </section>
 </main>
 
