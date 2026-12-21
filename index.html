@@ -42,6 +42,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .cb .ht{position:absolute;left:0;right:0;top:50%;text-align:center;opacity:0;visibility:hidden;transform:translateY(10px)}
 .cb.rv:not(.done){transition:opacity .8s var(--e) calc(var(--d,0s)*.7),transform 1.05s var(--e) calc(var(--d,0s)*.7)}
 .ld .cb.hl:not(.done){transition:opacity .9s var(--e) var(--d,0s),transform 1.15s var(--e) var(--d,0s)}
+/* once a button's entrance animation is done, every main button uses the same quick hover timing (as the CTA block) */
+.cb.cb.done,.ld .cb.hl.done{transition:transform .4s ease,background-color .3s,border-color .3s}
 .cb:hover{transform:scale(1.1)}
 .cb:hover .nt{opacity:0}
 .cb:hover .ht{opacity:1;visibility:visible;transform:translateY(-50%);transition:opacity .3s ease-in-out,transform .3s ease-in-out}
