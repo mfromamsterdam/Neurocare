@@ -304,7 +304,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 /* ---------- PRICING ---------- */
 .price{position:relative;background:var(--navy);color:#fff;border-radius:4px;overflow:hidden;container-type:inline-size;aspect-ratio:1480/668;display:flex}
-.price .pc{position:relative;z-index:2;width:47%;padding:clamp(28px,3.378cqw,50px);padding-right:0;display:flex;flex-direction:column}
+.price>*{--pp:clamp(28px,3.378cqw,50px)}
+.price .pc{position:relative;z-index:2;width:47%;padding:var(--pp);padding-right:0;display:flex;flex-direction:column}
 .price h2{font-weight:700;font-size:clamp(34px,4.054cqw,60px);line-height:1.1;max-width:7.8em}
 .price ul{list-style:none;margin:clamp(24px,3.65cqw,54px) 0 0;padding:0;display:grid;gap:12px}
 .price li{display:flex;align-items:baseline;gap:20px;color:rgba(255,255,255,.6)}
@@ -327,10 +328,12 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .hw .tl{margin-left:auto}
 @media(max-width:1199px){
  .price{flex-direction:column;aspect-ratio:auto}
- .price .pc{width:auto;padding-right:clamp(28px,3.378cqw,50px)}
+ .price .pc{width:auto;padding-right:var(--pp)}
  .price h2{max-width:none}
  /* laptop sits under the content, centred, cropped above its bottom bar */
- .price .lap{position:relative;left:auto;top:auto;width:150%;margin:8px 0 -18% -25%}
+ /* stacked: the laptop's screen lines up with the text column (screen = 76.77% of the laptop width, starting at 11.57%),
+    and the bottom is cropped above the black bar */
+ .price .lap{--sw:calc(100% - 2*var(--pp));position:relative;left:auto;top:auto;width:calc(var(--sw)/.7677);margin:12px 0 calc(var(--sw)/.7677*-.16) calc(var(--pp) - var(--sw)*.1157/.7677)}
  .price .lapw{overflow:hidden;padding-top:4px}
 }
 @media(max-width:767px){
