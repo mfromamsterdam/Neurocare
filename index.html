@@ -200,10 +200,11 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 /* ---------- 3-col lists ---------- */
 .list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:30px;row-gap:clamp(50px,4.464vw,75px)}
 .li{border-top:1px solid rgba(167,167,167,.5);padding-top:clamp(36px,3.04vw,51px)}
-.li .ic{width:60px;height:60px;border-radius:50%;background:var(--cyan);position:relative}
-.li .ic img{position:absolute;left:12px;top:15px;width:36px;height:31px}
-.li .ic.raw{background:none}.li .ic.raw img{inset:0;width:60px;height:60px}
-.li h4{font-weight:500;font-size:var(--t-lg);line-height:1.5;margin-top:clamp(22px,1.786vw,30px)}
+/* icon bubble: 60px on desktop, scaling down to 46px (the site's round-button size) on mobile */
+.li .ic{width:clamp(46px,3.571vw,60px);aspect-ratio:1;border-radius:50%;background:var(--cyan);position:relative}
+.li .ic img{position:absolute;left:20%;top:25%;width:60%;height:51.67%}
+.li .ic.raw{background:none}.li .ic.raw img{inset:0;width:100%;height:100%}
+.li h4{font-weight:500;font-size:var(--t-lg);line-height:1.5;margin-top:clamp(20px,1.786vw,30px)}
 .li p{color:var(--grey);margin-top:clamp(10px,1.2vw,20px);max-width:396px}
 @media(max-width:767px){.list{grid-template-columns:1fr;row-gap:44px}.li{padding-top:32px}}
 
