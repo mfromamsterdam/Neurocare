@@ -376,17 +376,52 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .ovl.open{visibility:visible;pointer-events:auto;transition:visibility 0s}
 .ovl-bg{position:absolute;inset:0;background:rgba(37,42,68,.4);opacity:0;transition:opacity .45s var(--e)}
 .ovl.open .ovl-bg{opacity:1}
-.ovl-p{position:absolute;top:50px;bottom:50px;right:50px;width:min(775px,calc(50% - 65px));background:#fff;padding:50px;overflow:auto;overscroll-behavior:contain;opacity:0;transform:translate3d(24px,0,0);transition:opacity .45s var(--e),transform .6s var(--e)}
-.ovl.open .ovl-p{opacity:1;transform:none}
+.ovl-p{position:absolute;top:50px;bottom:50px;right:50px;width:min(775px,calc(50% - 65px));background:#fff;padding:50px;overflow:auto;overscroll-behavior:contain;opacity:0;transition:opacity .45s var(--e)}
+.ovl.open .ovl-p{opacity:1}
 .ovl-p .h4{padding-right:56px;max-width:12em}
-.ovl-p p{font-weight:500;color:var(--grey);margin-top:30px;max-width:675px}
+.ovl-p .ld{font-weight:500;color:var(--grey);margin-top:30px;max-width:675px}
+.ovl-p .ld+.ld{margin-top:clamp(18px,1.5vw,25px)}
+.ovl .ov-b,.ovl .ov-c{display:none}
+.ovl[data-mode=bento] .ov-b,.ovl[data-mode=contact] .ov-c{display:block}
+/* text link under the paragraph (as in the design) */
+.ul{font-weight:700;color:#5c5c5c;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;transition:color .2s}
+.ul:hover{color:#000}
+/* contact form (fields from the sales enquiries page) */
+.fm{margin-top:clamp(34px,2.976vw,50px);display:grid;gap:30px}
+.fm .r3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.fld{position:relative}
+.fld input,.fld select,.fld textarea{width:100%;height:53px;border:1px solid #000;border-radius:8px;padding:0 20px;font:500 18px/1.2 R,Arial,sans-serif;color:#000;background:#fff;appearance:none;-webkit-appearance:none;transition:border-color .2s,box-shadow .2s}
+.fld textarea{height:auto;min-height:130px;padding:16px 20px;resize:vertical;line-height:1.5}
+.fld select{padding-right:48px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23000' stroke-width='1.6'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 20px center}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(26,200,237,.18)}
+.fld label{position:absolute;left:14px;top:-11px;background:#fff;padding:0 6px;font-size:15px;line-height:22px;color:#000;pointer-events:none;white-space:nowrap}
+.fm .legal{font-size:14px;line-height:1.5;color:var(--grey)}
+.fm .legal a{text-decoration:underline}
+.fm .sb{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.fm .fmsg{font-size:16px;color:#148566}
+.cdet{margin-top:clamp(40px,3.571vw,60px);padding-top:clamp(30px,2.381vw,40px);border-top:1px solid #e5e5e5;display:grid;grid-template-columns:1fr 1fr;gap:30px;font-size:16px;line-height:1.5}
+.cdet h3{font-weight:700;font-size:18px;color:#000}
+.cdet .sub{color:var(--grey)}
+.cdet p{margin-top:14px;color:#000}
+.cdet a{color:var(--teal);font-weight:500}
+.cdet a:hover{text-decoration:underline}
+.cdet small{display:block;margin-top:10px;font-size:13px;color:var(--grey)}
+@media(max-width:767px){.fm .r3{grid-template-columns:1fr;gap:30px}.cdet{grid-template-columns:1fr}.fld input,.fld select,.fld textarea{font-size:16px}}
+/* ---------- STICKY BOOK-A-DEMO BAR ---------- */
+.bar{position:fixed;left:50%;bottom:30px;z-index:60;width:min(434px,calc(100% - 32px));height:65px;display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 32px;background:#fff;border:1px solid rgba(0,0,0,.1);border-radius:35px;box-shadow:0 4px 2px rgba(0,0,0,.05),0 10px 30px rgba(37,42,68,.08);font-weight:500;font-size:20px;line-height:1.5;color:rgba(0,0,0,.8);cursor:pointer;opacity:0;visibility:hidden;transform:translate3d(-50%,26px,0);transition:opacity .5s var(--e),transform .7s var(--e),visibility 0s .7s}
+.bar.on{opacity:1;visibility:visible;transform:translate3d(-50%,0,0);transition:opacity .8s var(--e),transform 1.05s var(--e),visibility 0s}
+.bar .go{position:relative;top:auto;right:auto;flex:none}
+.bar:hover .go::before{transform:scale(1.1)}
+.bar:hover .go img:first-of-type{transform:translate(30px,-30px)}
+.bar:hover .go img+img{transform:none}
+@media(max-width:767px){.bar{bottom:16px;height:60px;padding-left:24px;font-size:18px}}
 .ovl-x{position:absolute;top:30px;right:30px;width:46px;height:46px;border-radius:50%;transition:transform .4s;z-index:1}
 .ovl-x img{width:46px;height:46px}
 .ovl-x:hover{transform:scale(1.1)}
 .oi{opacity:0;transform:translate3d(0,22px,0);transition:opacity .3s ease,transform .3s ease}
 .ovl.open .oi{opacity:1;transform:none;transition:opacity .8s var(--e) var(--d,0s),transform 1.05s var(--e) var(--d,0s)}
 @media(max-width:999px){.ovl-p{top:24px;bottom:24px;right:24px;left:24px;width:auto;padding:40px}}
-@media(max-width:767px){.ovl-p{inset:12px;padding:28px 24px}.ovl-x{top:16px;right:16px}.ovl-p p{margin-top:20px}}
+@media(max-width:767px){.ovl-p{inset:12px;padding:28px 24px}.ovl-x{top:16px;right:16px}.ovl-p .ld{margin-top:20px}}
 
 /* bento inner UI */
 .kpi{width:204.043px;height:117.248px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;filter:drop-shadow(0 16.27px 12.943px rgba(0,0,0,.05))}
@@ -456,7 +491,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
  <p class="lab hl" style="--d:.05s">neurocare OS</p>
  <h1 class="hl" style="--d:.11s">Connected care. Simplified.</h1>
  <p class="sub hl" style="--d:.17s">One cloud-based platform to manage TMS devices, patients, treatments and clinical data across your entire practice.</p>
- <a class="cb pill hl" style="--d:.23s" href="#demo">Book a demo</a>
+ <a class="cb pill hl" style="--d:.23s" href="#book-a-demo" data-contact>Book a demo</a>
  <div class="hstage-w js-stage" data-w="1580" data-h="601" data-min=".34" data-max="1" data-fx="790">
   <div class="stage">
    <div class="ab hl pop" style="--d:.5s;left:67.05px;top:25px;width:429.802px;height:294.721px"><div class="rot"><div class="photo" style="width:422.863px;height:284.293px;transform:rotate(-1.43deg)"><img src="assets/photo-left.jpg" alt="Patient receiving TMS treatment"></div></div></div>
@@ -478,10 +513,10 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
      <img class="ab" src="assets/h-grid.svg" alt="" style="left:41.73px;top:62.93px;width:317.207px;height:115.807px">
      <div class="ab" style="left:13.55px;top:58.18px;height:125.288px;display:flex;flex-direction:column;justify-content:space-between;font-weight:500;font-size:10.836px;line-height:1.35;color:#707070"><span>15</span><span>10</span><span>5</span><span>0</span></div>
      <img class="ab" src="assets/h-chartline.svg" alt="" style="left:77px;top:88.3px;width:245.913px;height:44.353px">
-     <img class="ab" src="assets/h-pt1.svg" alt="" style="left:72.47px;top:79.65px;width:11.68px;height:11.68px">
-     <img class="ab" src="assets/h-pt.svg" alt="" style="left:153.75px;top:101.81px;width:11.68px;height:11.68px">
-     <img class="ab" src="assets/h-pt.svg" alt="" style="left:235.02px;top:107.23px;width:11.68px;height:11.68px">
-     <img class="ab" src="assets/h-pt.svg" alt="" style="left:316.27px;top:122.81px;width:11.68px;height:11.68px">
+     <img class="ab" src="assets/h-pt1.svg" alt="" style="left:72.47px;top:83.45px;width:11.68px;height:11.68px">
+     <img class="ab" src="assets/h-pt.svg" alt="" style="left:153.75px;top:105.61px;width:11.68px;height:11.68px">
+     <img class="ab" src="assets/h-pt.svg" alt="" style="left:235.02px;top:111.03px;width:11.68px;height:11.68px">
+     <img class="ab" src="assets/h-pt.svg" alt="" style="left:316.27px;top:126.61px;width:11.68px;height:11.68px">
      <div class="ab" style="left:0;top:178.79px;width:100%;font-weight:500;font-size:10.836px;line-height:1.35;color:#707070">
       <span class="ab" style="left:78.56px;top:0;width:1.35px;height:7.6px;background:rgba(0,0,0,.1)"></span><span class="ab" style="left:159.84px;top:0;width:1.35px;height:7.6px;background:rgba(0,0,0,.1)"></span><span class="ab" style="left:241.1px;top:0;width:1.35px;height:7.6px;background:rgba(0,0,0,.1)"></span><span class="ab" style="left:322.37px;top:0;width:1.35px;height:7.6px;background:rgba(0,0,0,.1)"></span>
       <span class="ab" style="left:61.63px;top:13.6px;width:33.862px;text-align:center">08/11</span><span class="ab" style="left:142.9px;top:13.6px;width:33.862px;text-align:center">15/11</span><span class="ab" style="left:224.17px;top:13.6px;width:33.862px;text-align:center">22/11</span><span class="ab" style="left:305.44px;top:13.6px;width:33.862px;text-align:center">29/11</span>
@@ -669,7 +704,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   <div class="body">
    <p class="k rv" style="--d:.12s">Explore Neurocare OS</p>
    <h2 class="h4 rv" style="--d:.18s">Everything you need to move forward</h2>
-   <a class="cb pill rv" style="--d:.24s" href="https://www.neurocaregroup.com/contact">Book a demo</a>
+   <a class="cb pill rv" style="--d:.24s" href="#book-a-demo" data-contact>Book a demo</a>
   </div>
  </div>
 </section>
@@ -679,7 +714,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
  <div class="rule rv"></div>
  <div class="chead">
   <p class="k rv" style="--d:.06s">Benefits</p>
-  <a class="tl rv" style="--d:.1s" href="https://www.neurocaregroup.com/contact">Book a demo<span class="ar"><img src="assets/c-arrow.svg" alt=""><img src="assets/c-arrow.svg" alt=""></span></a>
+  <a class="tl rv" style="--d:.1s" href="#book-a-demo" data-contact>Book a demo<span class="ar"><img src="assets/c-arrow.svg" alt=""><img src="assets/c-arrow.svg" alt=""></span></a>
  </div>
  <div class="car rv" style="--d:.14s">
   <div class="ctext">
@@ -738,7 +773,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
    </ul>
    <div class="pb2">
     <div class="rv" style="--d:.38s"><p class="amt"><b>$399</b><span>/ month</span></p><p class="note">Cancel anytime after your 6-month trial.</p></div>
-    <a class="cb pill rv" style="--d:.46s" href="https://www.neurocaregroup.com/contact">Book a demo</a>
+    <a class="cb pill rv" style="--d:.46s" href="#book-a-demo" data-contact>Book a demo</a>
    </div>
   </div>
   <div class="lapw"><div class="lap rv" style="--d:.2s"><img class="scr" src="assets/screen.png" alt=""><img class="frm" src="assets/laptop.png" alt="neurocare OS on a laptop"></div></div>
@@ -780,13 +815,40 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
  </div>
 </footer>
 
-<!-- ================= BENTO OVERLAY (example content for now) ================= -->
-<div class="ovl" id="ovl" aria-hidden="true">
+<!-- ================= STICKY BOOK-A-DEMO BAR ================= -->
+<a class="bar" id="bar" href="#book-a-demo" data-contact aria-hidden="true" tabindex="-1">Book a demo<span class="go" aria-hidden="true"><img src="assets/arrow.svg" alt=""><img src="assets/arrow.svg" alt=""></span></a>
+
+<!-- ================= OVERLAY: bento details (example content) + contact / book a demo ================= -->
+<div class="ovl" id="ovl" aria-hidden="true" data-mode="bento">
  <div class="ovl-bg" data-close></div>
  <div class="ovl-p" role="dialog" aria-modal="true" aria-labelledby="ovl-t">
-  <button class="ovl-x oi" style="--d:.1s" data-close aria-label="Close"><img src="assets/close.svg" alt=""></button>
-  <h2 class="h4 oi" style="--d:.12s" id="ovl-t">Your patient's full journey</h2>
-  <p class="oi" style="--d:.2s">neurocare OS is easy-to-use, cloud-based platform that connects the patient journey, treatment workflows and clinical data in one environment. It reduces everyday complexity while giving your clinic the flexibility to integrate with EHR systems, add new evidence and expand into additional modalities over time.</p>
+  <button class="ovl-x oi" data-close aria-label="Close"><img src="assets/close.svg" alt=""></button>
+  <div class="ov-b">
+   <h2 class="h4 oi" id="ovl-t">Your patient's full journey</h2>
+   <p class="ld oi">neurocare OS is easy-to-use, cloud-based platform that connects the patient journey, treatment workflows and clinical data in one environment. It reduces everyday complexity while giving your clinic the flexibility to integrate with EHR systems, add new evidence and expand into additional modalities over time.</p>
+  </div>
+  <div class="ov-c">
+   <h2 class="h4 oi" id="ovl-tc">Book a demo</h2>
+   <p class="ld oi">neurocare OS is easy-to-use, cloud-based platform that connects the patient journey, treatment workflows and clinical data in one environment. It reduces everyday complexity while giving your clinic the flexibility to integrate with EHR systems, add new evidence and expand into additional modalities over time.</p>
+   <p class="ld oi">Enquire using the form below or <a class="ul" href="#contact-details" id="to-cdet">contact our sales teams directly</a>.</p>
+   <form class="fm" id="demo-form" novalidate>
+    <div class="r3 oi">
+     <div class="fld"><label for="f-title">Title</label><input id="f-title" name="title" type="text" autocomplete="honorific-prefix"></div>
+     <div class="fld"><label for="f-first">First name *</label><input id="f-first" name="firstname" type="text" autocomplete="given-name" required></div>
+     <div class="fld"><label for="f-last">Last name</label><input id="f-last" name="lastname" type="text" autocomplete="family-name"></div>
+    </div>
+    <div class="fld oi"><label for="f-email">Email *</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+    <div class="fld oi"><label for="f-phone">Phone number</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
+    <div class="fld oi"><label for="f-country">Select country *</label><select id="f-country" name="select_country" autocomplete="country-name" required><option value=""></option><option>Afghanistan</option><option>Åland Islands</option><option>Albania</option><option>Algeria</option><option>American Samoa</option><option>Andorra</option><option>Angola</option><option>Anguilla</option><option>Antarctica</option><option>Antigua and Barbuda</option><option>Argentina</option><option>Armenia</option><option>Aruba</option><option>Asia/Pacific Region</option><option>Australia</option><option>Austria</option><option>Azerbaijan</option><option>Bahamas</option><option>Bahrain</option><option>Bangladesh</option><option>Barbados</option><option>Belarus</option><option>Belgium</option><option>Belize</option><option>Benin</option><option>Bermuda</option><option>Bhutan</option><option>Bolivia</option><option>Bosnia and Herzegovina</option><option>Botswana</option><option>Bouvet Island</option><option>Brazil</option><option>British Indian Ocean Territory</option><option>British Virgin Islands</option><option>Brunei</option><option>Bulgaria</option><option>Burkina Faso</option><option>Burundi</option><option>Cambodia</option><option>Cameroon</option><option>Canada</option><option>Cape Verde</option><option>Caribbean Netherlands</option><option>Cayman Islands</option><option>Central African Republic</option><option>Chad</option><option>Chile</option><option>China</option><option>Christmas Island</option><option>Cocos (Keeling) Islands</option><option>Colombia</option><option>Comoros</option><option>Congo</option><option>Cook Islands</option><option>Costa Rica</option><option>Cote d'Ivoire</option><option>Croatia</option><option>Cuba</option><option>Curaçao</option><option>Cyprus</option><option>Czech Republic</option><option>Democratic Republic of the Congo</option><option>Denmark</option><option>Djibouti</option><option>Dominica</option><option>Dominican Republic</option><option>East Timor</option><option>Ecuador</option><option>Egypt</option><option>El Salvador</option><option>Equatorial Guinea</option><option>Eritrea</option><option>Estonia</option><option>Ethiopia</option><option>Europe</option><option>Falkland Islands</option><option>Faroe Islands</option><option>Fiji</option><option>Finland</option><option>France</option><option>French Guiana</option><option>French Polynesia</option><option>French Southern and Antarctic Lands</option><option>Gabon</option><option>Gambia</option><option>Georgia</option><option>Germany</option><option>Ghana</option><option>Gibraltar</option><option>Greece</option><option>Greenland</option><option>Grenada</option><option>Guadeloupe</option><option>Guam</option><option>Guatemala</option><option>Guernsey</option><option>Guinea</option><option>Guinea-Bissau</option><option>Guyana</option><option>Haiti</option><option>Heard Island and McDonald Islands</option><option>Honduras</option><option>Hong Kong</option><option>Hungary</option><option>Iceland</option><option>India</option><option>Indonesia</option><option>Iran</option><option>Iraq</option><option>Ireland</option><option>Isle of Man</option><option>Israel</option><option>Italy</option><option>Jamaica</option><option>Japan</option><option>Jersey</option><option>Jordan</option><option>Kazakhstan</option><option>Kenya</option><option>Kiribati</option><option>Kuwait</option><option>Kyrgyzstan</option><option>Laos</option><option>Latvia</option><option>Lebanon</option><option>Lesotho</option><option>Liberia</option><option>Libya</option><option>Liechtenstein</option><option>Lithuania</option><option>Luxembourg</option><option>Macau</option><option>Macedonia (FYROM)</option><option>Madagascar</option><option>Malawi</option><option>Malaysia</option><option>Maldives</option><option>Mali</option><option>Malta</option><option>Marshall Islands</option><option>Martinique</option><option>Mauritania</option><option>Mauritius</option><option>Mayotte</option><option>Mexico</option><option>Micronesia</option><option>Moldova</option><option>Monaco</option><option>Mongolia</option><option>Montenegro</option><option>Montserrat</option><option>Morocco</option><option>Mozambique</option><option>Myanmar (Burma)</option><option>Namibia</option><option>Nauru</option><option>Nepal</option><option>Netherlands</option><option>Netherlands Antilles</option><option>New Caledonia</option><option>New Zealand</option><option>Nicaragua</option><option>Niger</option><option>Nigeria</option><option>Niue</option><option>Norfolk Island</option><option>North Korea</option><option>Northern Mariana Islands</option><option>Norway</option><option>Oman</option><option>Pakistan</option><option>Palau</option><option>Palestine</option><option>Panama</option><option>Papua New Guinea</option><option>Paraguay</option><option>Peru</option><option>Philippines</option><option>Pitcairn Islands</option><option>Poland</option><option>Portugal</option><option>Puerto Rico</option><option>Qatar</option><option>Réunion</option><option>Romania</option><option>Russia</option><option>Rwanda</option><option>Saint Barthélemy</option><option>Saint Helena</option><option>Saint Kitts and Nevis</option><option>Saint Lucia</option><option>Saint Martin</option><option>Saint Pierre and Miquelon</option><option>Saint Vincent and the Grenadines</option><option>Samoa</option><option>San Marino</option><option>Sao Tome and Principe</option><option>Saudi Arabia</option><option>Senegal</option><option>Serbia</option><option>Seychelles</option><option>Sierra Leone</option><option>Singapore</option><option>Sint Maarten</option><option>Slovakia</option><option>Slovenia</option><option>Solomon Islands</option><option>Somalia</option><option>South Africa</option><option>South Georgia and the South Sandwich Islands</option><option>South Korea</option><option>South Sudan</option><option>Spain</option><option>Sri Lanka</option><option>Sudan</option><option>Suriname</option><option>Svalbard and Jan Mayen</option><option>Swaziland</option><option>Sweden</option><option>Switzerland</option><option>Syria</option><option>Taiwan</option><option>Tajikistan</option><option>Tanzania</option><option>Thailand</option><option>Togo</option><option>Tokelau</option><option>Tonga</option><option>Trinidad and Tobago</option><option>Tunisia</option><option>Turkey</option><option>Turkmenistan</option><option>Turks and Caicos Islands</option><option>Tuvalu</option><option>U.S. Virgin Islands</option><option>Uganda</option><option>Ukraine</option><option>United Arab Emirates</option><option>United Kingdom</option><option>United States</option><option>United States Minor Outlying Islands</option><option>Uruguay</option><option>Uzbekistan</option><option>Vanuatu</option><option>Vatican City</option><option>Venezuela</option><option>Vietnam</option><option>Wallis and Futuna</option><option>Western Sahara</option><option>Yemen</option><option>Zambia</option><option>Zimbabwe</option></select></div>
+    <div class="fld oi"><label for="f-msg">Your message or any further information *</label><textarea id="f-msg" name="message" rows="4" required></textarea></div>
+    <p class="legal oi">neurocare group AG needs the contact information you provide to us to contact you about our products and services. You may unsubscribe from these communications at any time. For information on how to unsubscribe, as well as our privacy practices and commitment to protecting your privacy, please review our <a href="https://www.neurocaregroup.com/privacy">Privacy Policy</a>.</p>
+    <div class="sb oi"><button class="cb pill" type="submit">Submit</button><p class="fmsg" id="fmsg" role="status"></p></div>
+   </form>
+   <div class="cdet" id="contact-details">
+    <div class="oi"><h3>neuroConn GmbH</h3><p class="sub" style="margin-top:2px">*tDCS, tES, EEG, Neurofeedback, Closed-loop</p><p>Sales: <a href="tel:+493677689790">+49 3677 68 979 0</a><br>Service Hotline: <a href="tel:+493677689790">+49 3677 68 9790</a></p><small>Available Monday - Friday, 08:00 - 17:00 (Central European Time)</small></div>
+    <div class="oi"><h3>MAG &amp; More GmbH</h3><p class="sub" style="margin-top:2px">*TMS / rTMS, Neuronavigation</p><p>Sales: <a href="tel:+4989998292300">+49 89 99829 2300</a><br>TMS Hotline: <a href="tel:+4989998292345">+49 89 99829 2345</a></p><small>Available Monday - Friday, 08:00 - 17:00 (Central European Time)</small></div>
+   </div>
+  </div>
  </div>
 </div>
 
@@ -901,14 +963,33 @@ const nav=document.getElementById('nav'),bg=document.getElementById('burger');
 bg.onclick=()=>{const o=nav.classList.toggle('open');bg.setAttribute('aria-expanded',o);bg.setAttribute('aria-label',o?'Close menu':'Open menu');document.body.style.overflow=o?'hidden':''};
 document.querySelectorAll('#mpanel a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');document.body.style.overflow=''}));
 
-/* bento overlay: fades in, content staggers; closes on the close button, a click outside, or Esc */
-const ovl=document.getElementById('ovl'),ovT=document.getElementById('ovl-t');let lastCard=null;
-const openOvl=c=>{lastCard=c;ovT.textContent=c.querySelector('h3').textContent;ovl.querySelector('.ovl-p').scrollTop=0;ovl.classList.add('open');ovl.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';setTimeout(()=>ovl.querySelector('.ovl-x').focus({preventScroll:true}),50)};
-const closeOvl=()=>{if(!ovl.classList.contains('open'))return;ovl.classList.remove('open');ovl.setAttribute('aria-hidden','true');document.body.style.overflow='';if(lastCard)lastCard.focus({preventScroll:true})};
-document.querySelectorAll('.card').forEach(c=>{c.setAttribute('role','button');c.addEventListener('click',()=>openOvl(c));c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openOvl(c)}})});
+/* overlay (bento details + book a demo): fades in, content staggers; closes on the close button, a click outside, or Esc */
+const ovl=document.getElementById('ovl'),ovT=document.getElementById('ovl-t'),ovP=ovl.querySelector('.ovl-p'),bar=document.getElementById('bar');let lastFocus=null;
+function openOvl(mode,opener){
+ lastFocus=opener||null;ovl.dataset.mode=mode;
+ ovl.querySelector('[role=dialog]').setAttribute('aria-labelledby',mode==='contact'?'ovl-tc':'ovl-t');
+ if(mode==='bento'&&opener)ovT.textContent=opener.querySelector('h3').textContent;
+ [...ovl.querySelectorAll('.oi')].filter(e=>e.offsetParent!==null||e.classList.contains('ovl-x')).forEach((e,i)=>e.style.setProperty('--d',Math.min(.06+i*.05,.6)+'s'));
+ ovP.scrollTop=0;ovl.classList.add('open');ovl.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';updBar();
+ setTimeout(()=>ovl.querySelector('.ovl-x').focus({preventScroll:true}),50);
+}
+function closeOvl(){if(!ovl.classList.contains('open'))return;ovl.classList.remove('open');ovl.setAttribute('aria-hidden','true');document.body.style.overflow='';if(lastFocus&&lastFocus!==bar)lastFocus.focus({preventScroll:true});updBar()}
+document.querySelectorAll('.card').forEach(c=>{c.setAttribute('role','button');c.addEventListener('click',()=>openOvl('bento',c));c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openOvl('bento',c)}})});
+/* every "Book a demo" opens the contact overlay */
+document.querySelectorAll('[data-contact]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openOvl('contact',a)}));
 ovl.querySelectorAll('[data-close]').forEach(x=>x.addEventListener('click',closeOvl));
 addEventListener('keydown',e=>{if(e.key==='Escape')closeOvl()});
+document.getElementById('to-cdet').addEventListener('click',e=>{e.preventDefault();const t=document.getElementById('contact-details');ovP.scrollTo({top:t.offsetTop-30,behavior:RM?'auto':'smooth'})});
+/* form: no backend is connected yet, so validate and say so; never claim it was sent */
+const form=document.getElementById('demo-form'),fmsg=document.getElementById('fmsg');
+form.addEventListener('submit',e=>{e.preventDefault();if(!form.reportValidity())return;fmsg.textContent='Thanks. This preview form is not connected yet, so nothing was sent.'});
+
+/* sticky bar: appears once the hero button has scrolled out of view, disappears again at the pricing module */
+const heroBtn=document.querySelector('.hero .pill'),pricing=document.getElementById('pricing');
+function updBar(){const past=heroBtn.getBoundingClientRect().bottom<0,atEnd=pricing.getBoundingClientRect().top<innerHeight-40;const on=past&&!atEnd&&!ovl.classList.contains('open');bar.classList.toggle('on',on);bar.setAttribute('aria-hidden',on?'false':'true');bar.tabIndex=on?0:-1}
+let rq=0;addEventListener('scroll',()=>{if(!rq)rq=requestAnimationFrame(()=>{rq=0;updBar()})},{passive:true});addEventListener('resize',updBar);updBar();
 }
 </script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
