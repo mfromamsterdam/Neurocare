@@ -1,7 +1,7 @@
 <svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1005" height="288" viewBox="0 0 1005 288" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path id="Vector 3725" d="M166 25L75 0H0L5 288H1005V147.5H975L892 120L800.5 114L712 87.5L621 90.5L530 83.5L439 39.5L348 48.5L257 31.5L166 25Z" fill="url(#paint0_linear_0_2485)" fill-opacity="0.15"/>
+<path id="Vector 3725" d="M1005 147.5H975L800.5 114L621 90.5L439 39.5L257 31.5L75 0H0L5 288H1005V147.5Z" fill="url(#paint0_linear_0_276)" fill-opacity="0.15"/>
 <defs>
-<linearGradient id="paint0_linear_0_2485" x1="540" y1="0" x2="540" y2="288" gradientUnits="userSpaceOnUse">
+<linearGradient id="paint0_linear_0_276" x1="540" y1="0" x2="540" y2="288" gradientUnits="userSpaceOnUse">
 <stop stop-color="#049AB9"/>
 <stop offset="0.811789" stop-color="#049AB9" stop-opacity="0"/>
 </linearGradient>

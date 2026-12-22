@@ -155,7 +155,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .card{position:relative;border-radius:4px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;--p:clamp(24px,2.976vw,50px)}
 .card .txt{padding:var(--p) var(--p) 0;position:relative;z-index:2}
 .card h3{font-weight:700;font-size:var(--t-lg);line-height:1.5;padding-right:56px}
-.card .bd{font-weight:500;font-size:var(--t-b);line-height:1.5;margin-top:clamp(12px,1.9vw,32px);opacity:.5}
+.card .bd{font-weight:500;font-size:var(--t-b);line-height:1.5;margin-top:clamp(12px,1.9vw,32px);opacity:.5;text-wrap:pretty}
 .card .go{top:calc(var(--p) - 5px);right:calc(var(--p) - 10px);z-index:3}
 .vis{position:relative;flex:1 0 auto;margin-top:clamp(18px,2.738vw,46px)}
 .ov{position:absolute;inset:0;pointer-events:none;border-radius:inherit;box-shadow:inset -50px -50px 50px 20px rgba(0,0,0,.03);z-index:4}
@@ -208,6 +208,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .li .ic.raw{background:none}.li .ic.raw img{inset:0;width:100%;height:100%}
 .li h4{font-weight:500;font-size:var(--t-lg);line-height:1.5;margin-top:clamp(20px,1.786vw,30px)}
 .li p{color:var(--grey);margin-top:clamp(10px,1.2vw,20px);max-width:396px}
+@media(min-width:1000px){#list1 .li+.li p{max-width:348px}}
 @media(max-width:767px){.list{grid-template-columns:1fr;row-gap:44px}.li{padding-top:32px}}
 
 /* ---------- CTA ---------- */
@@ -323,10 +324,11 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .price .lap img{position:absolute}
 .price .lap .scr{left:11.57%;top:11.58%;width:76.77%;height:76.7%}
 .price .lap .frm{inset:0;width:100%;height:100%}
-.hw{display:flex;align-items:baseline;gap:20px;margin-top:50px}
-.hw b{font-weight:500}
-.hw span{color:var(--grey)}
-.hw .tl{margin-left:auto}
+.pill.sm{font-size:18px;padding:14px 20px}
+.hw{display:flex;align-items:center;justify-content:space-between;gap:30px;margin-top:30px;padding:31px max(28px,3.378%);background:var(--light);border-radius:4px}
+.hw b{display:block;font-weight:700}
+.hw p{color:var(--grey);margin-top:6px}
+.hw .cb{flex:none}
 @media(max-width:1199px){
  .price{flex-direction:column;aspect-ratio:auto}
  .price .pc{width:auto;padding-right:var(--pp)}
@@ -341,8 +343,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
  .price .pb2{flex-direction:column;align-items:stretch;gap:24px}
  .price .pill{width:100%}
  .price .pill:hover{transform:scale(1.03)}
- .hw{flex-direction:column;gap:4px;margin-top:32px}
- .hw .tl{margin:14px 0 0}
+ .hw{flex-direction:column;align-items:stretch;gap:24px;padding:28px}
+ .hw .cb:hover{transform:scale(1.03)}
 }
 
 /* ---------- FOOTER (as live site) ---------- */
@@ -379,9 +381,17 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .ovl.open .ovl-bg{opacity:1}
 .ovl-p{position:absolute;top:50px;bottom:50px;right:50px;width:min(775px,calc(50% - 65px));background:#fff;padding:50px;overflow:auto;overscroll-behavior:contain;opacity:0;transition:opacity .45s var(--e)}
 .ovl.open .ovl-p{opacity:1}
-.ovl-p .h4{padding-right:56px;max-width:12em}
+.ovl-p .h4{padding-right:56px;max-width:12em;text-wrap:balance}
 .ovl-p .ld{font-weight:500;color:var(--grey);margin-top:30px;max-width:675px}
 .ovl-p .ld+.ld{margin-top:clamp(18px,1.5vw,25px)}
+.ovv{position:relative;margin-top:clamp(28px,3.39vw,57px);aspect-ratio:675/380;max-width:675px;background:var(--light);overflow:hidden}
+.ovv[hidden],.ovv [hidden]{display:none}
+.ovv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ovv button{position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;transition:transform .4s ease}
+.ovv button:hover{transform:scale(1.1)}
+.ovv button img{position:absolute;inset:0;width:60px;height:60px}
+.ovv button img+img{left:19.93px;top:22px;width:16.142px;height:16.142px}
+.ovv p{position:absolute;left:0;right:0;top:calc(50% + 44px);text-align:center;font-size:16px;color:var(--grey)}
 .ovl .ov-b,.ovl .ov-c{display:none}
 .ovl[data-mode=bento] .ov-b,.ovl[data-mode=contact] .ov-c{display:block}
 /* text link under the paragraph (as in the design) */
@@ -437,7 +447,10 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .proto .ds{font-size:16px;line-height:1.35;color:#757575;width:346.667px;margin-top:9px}
 .proto .tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:16px}
 .proto .bt{display:flex;gap:10px}
-.proto .ins{background:var(--light);height:40px;padding:0 16px;border-radius:999px;display:flex;align-items:center;gap:6px;font-weight:500;font-size:14px;line-height:1;color:rgba(0,0,0,.8)}
+.proto .ck{gap:2px}
+.proto .ck img{width:16px;height:20px}
+.proto .ins img{width:12px;height:20px}
+.proto .ins{background:#f0f9f2;height:40px;padding:0 16px;border-radius:999px;display:flex;align-items:center;gap:8px;font-weight:500;font-size:14px;line-height:1;color:rgba(0,0,0,.8)}
 
 /* mobile CTAs: 46px tall, as the live site's mobile buttons (18px, 20px side padding, 23px radius) */
 @media(max-width:767px){.cb{height:46px!important;padding:0 20px!important;font-size:18px!important;line-height:1!important;border-radius:23px!important}}
@@ -519,10 +532,10 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
      <img class="ab" src="assets/h-pt.svg" alt="" style="left:316.27px;top:126.61px;width:11.68px;height:11.68px">
      <div class="ab" style="left:0;top:178.79px;width:100%;font-weight:500;font-size:10.836px;line-height:1.35;color:#707070">
       <span class="ab" style="left:78.56px;top:0;width:1.35px;height:7.6px;background:rgba(0,0,0,.1)"></span><span class="ab" style="left:159.84px;top:0;width:1.35px;height:7.6px;background:rgba(0,0,0,.1)"></span><span class="ab" style="left:241.1px;top:0;width:1.35px;height:7.6px;background:rgba(0,0,0,.1)"></span><span class="ab" style="left:322.37px;top:0;width:1.35px;height:7.6px;background:rgba(0,0,0,.1)"></span>
-      <span class="ab" style="left:61.63px;top:13.6px;width:33.862px;text-align:center">08/11</span><span class="ab" style="left:142.9px;top:13.6px;width:33.862px;text-align:center">15/11</span><span class="ab" style="left:224.17px;top:13.6px;width:33.862px;text-align:center">22/11</span><span class="ab" style="left:305.44px;top:13.6px;width:33.862px;text-align:center">29/11</span>
+      <span class="ab" style="left:61.63px;top:13.6px;width:33.862px;text-align:center">11/08</span><span class="ab" style="left:142.9px;top:13.6px;width:33.862px;text-align:center">11/15</span><span class="ab" style="left:224.17px;top:13.6px;width:33.862px;text-align:center">11/22</span><span class="ab" style="left:305.44px;top:13.6px;width:33.862px;text-align:center">11/29</span>
      </div>
      <div class="ab row2" style="left:13.54px;top:13.54px;width:345.388px;align-items:center">
-      <div style="display:flex;gap:3.806px;align-items:flex-start;font-weight:500;letter-spacing:-.01em"><span style="font-size:31.153px;line-height:1;color:rgba(0,0,0,.8)">6</span><span style="font-size:15.225px;line-height:1.3;color:#707070">/ 21</span></div>
+      <div style="display:flex;gap:3.806px;align-items:flex-start;font-weight:500;letter-spacing:-.01em"><span style="font-size:31.153px;line-height:1;color:rgba(0,0,0,.8)">4</span><span style="font-size:15.225px;line-height:1.3;color:#707070">/ 7</span></div>
       <span style="background:#f7f7f5;height:24.359px;padding:0 9.135px;border-radius:6.09px;display:flex;align-items:center;gap:7.612px;font-weight:500;font-size:10.657px;line-height:1;color:#707070"><img src="assets/h-tagdot.svg" alt="" style="width:7.612px;height:7.612px">GAD-7</span>
      </div>
     </div></div>
@@ -545,7 +558,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
  <div class="bento">
  <div class="row">
   <!-- 1 -->
-  <article class="card navyc" tabindex="0">
+  <article class="card navyc" tabindex="0" data-video="">
    <a class="go" aria-hidden="true"><img src="assets/arrow.svg" alt=""><img src="assets/arrow.svg" alt=""></a>
    <div class="txt"><h3>Your patient's full journey</h3><p class="bd" style="max-width:21.5em">Create personalized treatment journeys and manage every step, from intake to follow-up.</p></div>
    <div class="vis js-stage" data-w="977" data-h="618" data-mw="490" data-hm="610"><div class="stage" style="width:977px;height:618px">
@@ -553,14 +566,14 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
      <div class="sh" style="left:20.23px;top:18.97px;width:406px;height:128px;box-shadow:0 30px 100px rgba(0,0,0,.15)"></div>
      <div class="ui">
       <div class="row2"><div style="display:grid;gap:5.696px"><p class="t20">TMS Safety Check and Consent</p><p class="s16">Safety check and consent</p></div><img src="assets/b-dots1.svg" alt="" style="width:25.633px;height:25.633px;margin:10px 10px 0 0"></div>
-      <div class="row2" style="align-items:flex-end;height:66.787px;padding-top:22.785px"><p class="s16">19/05</p><span class="bdg">Confirmed</span></div>
+      <div class="row2" style="align-items:flex-end;height:66.787px;padding-top:22.785px"><p class="s16">05/19</p><span class="bdg">Confirmed</span></div>
      </div>
     </div>
     <svg class="ab cA-c con" style="--d:.3s;left:506px;top:269px" width="82" height="35" viewBox="0 0 81.52 34.73" fill="none" aria-hidden="true"><path class="l" d="M0 1H67C71.4183 1 75 4.58172 75 9V33" stroke="#1AC8ED" stroke-width="2"/><path class="h" d="M69.5 27.6572L75.1569 33.3141L80.8137 27.6572" stroke="#1AC8ED" stroke-width="2" stroke-linejoin="round"/></svg>
     <div class="ab ag g2 b-in" style="--d:.3s;left:266px;top:314px">
      <div class="sh" style="left:20px;top:0;width:406px;height:168px;box-shadow:0 30px 100px rgba(0,0,0,.25)"></div>
      <div class="ui">
-      <div class="row2"><div style="display:grid;gap:5.696px"><p class="t20">Depression FDA</p><p class="s16">Active protocol</p></div><img src="assets/b-dots2.svg" alt="" style="width:25.633px;height:25.633px;margin:10px 10px 0 0"></div>
+      <div class="row2"><div style="display:grid;gap:5.696px"><p class="t20">TMS 10Hz 3000</p><p class="s16">Active protocol</p></div><img src="assets/b-dots2.svg" alt="" style="width:25.633px;height:25.633px;margin:10px 10px 0 0"></div>
       <div class="row2" style="align-items:flex-end;height:66.787px;padding-top:22.785px"><p class="s16">Active</p><span class="t20" style="background:var(--light);height:45.57px;display:flex;align-items:center;padding:0 17.089px;border-radius:8px;color:#707070;line-height:1">01/25 sessions</span></div>
      </div>
     </div>
@@ -569,7 +582,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
      <div class="sh" style="left:20px;top:0;width:406px;height:168px;box-shadow:0 30px 100px rgba(0,0,0,.25)"></div>
      <div class="ui">
       <div class="row2"><div style="display:grid;gap:5.696px"><p class="t20">Patient Health Questionnaire-9</p><p class="s16">PHQ-9</p></div><img src="assets/b-dots3.svg" alt="" style="width:25.633px;height:25.633px;margin:10px 10px 0 0"></div>
-      <div class="row2" style="align-items:flex-end;height:66.787px;padding-top:22.785px"><p class="s16">26/05</p><span class="bdg">Completed</span></div>
+      <div class="row2" style="align-items:flex-end;height:66.787px;padding-top:22.785px"><p class="s16">06/12</p><span class="bdg">Completed</span></div>
      </div>
     </div>
    </div></div>
@@ -605,9 +618,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
       <img src="assets/b-line7.svg" alt="" style="width:100%;height:1px">
       <div style="display:grid;gap:12px">
        <div class="row2"><p class="s16">Active patients</p><p class="s16">275</p></div>
-       <div class="row2"><p class="s16">Active protocols</p><p class="s16">48</p></div>
-       <div class="row2"><p class="s16">Response rate</p><p class="s16">41%</p></div>
-       <div class="row2"><p class="s16">Remission rate</p><p class="s16">62%</p></div>
+       <div class="row2"><p class="s16">Active protocols</p><p class="s16">12</p></div>
+       <div class="row2"><p class="s16">Response rate</p><p class="s16">67%</p></div>
+       <div class="row2"><p class="s16">Remission rate</p><p class="s16">42%</p></div>
       </div>
      </div>
     </div>
@@ -622,16 +635,21 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     <div class="ab graph d-graph" style="--d:.05s;left:-20.5px;top:335.5px;width:1005px;height:290px">
      <img class="ab" src="assets/chart-area.svg" alt="" style="left:0;top:1px;width:1005px;height:288px">
      <img class="ab" src="assets/chart-line.svg" alt="" style="left:9.5px;top:0;width:995.5px;height:149.5px">
+     <img class="ab" src="assets/chart-dot.svg" alt="" style="left:69.5px;top:-4.5px;width:10px;height:10px">
+     <img class="ab" src="assets/chart-dot.svg" alt="" style="left:436.5px;top:35.5px;width:10px;height:10px">
+     <img class="ab" src="assets/chart-dot.svg" alt="" style="left:617.5px;top:86.5px;width:10px;height:10px">
+     <img class="ab" src="assets/chart-dot.svg" alt="" style="left:793.5px;top:109.5px;width:10px;height:10px">
+     <img class="ab" src="assets/chart-dot.svg" alt="" style="left:971.5px;top:143.5px;width:10px;height:10px">
     </div>
-    <img class="ab ptp d-pt" src="assets/chart-pt.svg" alt="" style="--d:.45s;left:227px;top:358px;width:20px;height:20px">
-    <div class="ab ui b-in d-tip" style="--d:.55s;left:118px;top:262px;padding:20.493px;border-radius:13.458px;display:flex;gap:32.788px;align-items:flex-start;filter:drop-shadow(0 21.896px 17.419px rgba(0,0,0,.05))">
-     <div style="display:flex;gap:5.759px;align-items:flex-start;font-weight:500;letter-spacing:-.01em;white-space:nowrap"><span style="font-size:33.672px;line-height:1;color:rgba(0,0,0,.8)">6</span><span style="font-size:23.034px;line-height:1.3;color:rgba(112,112,112,.6)">/ 21</span></div>
+    <img class="ab ptp d-pt" src="assets/chart-pt.svg" alt="" style="--d:.45s;left:227px;top:357px;width:20px;height:20px">
+    <div class="ab ui b-in d-tip" style="--d:.55s;left:118px;top:261px;padding:20.493px;border-radius:13.458px;display:flex;gap:32.788px;align-items:flex-start;filter:drop-shadow(0 21.896px 17.419px rgba(0,0,0,.05))">
+     <div style="display:flex;gap:5.759px;align-items:flex-start;font-weight:500;letter-spacing:-.01em;white-space:nowrap"><span style="font-size:33.672px;line-height:1;color:rgba(0,0,0,.8)">3</span><span style="font-size:23.034px;line-height:1.3;color:rgba(112,112,112,.6)">/ 7</span></div>
      <span style="background:var(--light);height:36.855px;padding:0 13.821px;border-radius:9.214px;display:flex;align-items:center;gap:11.517px;font-weight:500;font-size:16.124px;line-height:1;color:#707070"><img src="assets/b-tagdot.svg" alt="" style="width:11.517px;height:11.517px">GAD-7</span>
     </div>
     <div class="ab ui b-in kpi k1" style="--d:.3s;left:500.64px;top:224px"><div><span>iAPF (EC)</span><img src="assets/info.svg" alt=""></div><b>9.8 Hz</b></div>
     <div class="ab ui b-in kpi k2" style="--d:.37s;left:722.96px;top:224px"><div><span>iAPF (EO)</span><img src="assets/info.svg" alt=""></div><b>9.5 Hz</b></div>
     <div class="ab ui b-in kpi k3" style="--d:.44s;left:500.64px;top:359.52px"><div><span>Alpha Lability (EC)</span><img src="assets/info.svg" alt=""></div><b>0.18</b></div>
-    <div class="ab ui b-in kpi k4" style="--d:.51s;left:722.96px;top:359.52px"><div><span>Epochs Rejected (EC)</span><img src="assets/info.svg" alt=""></div><b>6%</b></div>
+    <div class="ab ui b-in kpi k4" style="--d:.51s;left:722.96px;top:359.52px"><div><span>Epochs Rejected (EC)</span><img src="assets/info.svg" alt=""></div><b>2%</b></div>
     <div class="ab ui b-in d-diag" style="--d:.58s;left:501px;top:501px;width:426.36px;height:252.769px;overflow:hidden;box-shadow:0 16.27px 25.886px rgba(0,0,0,.05)">
      <p class="ab" style="left:22.23px;top:25.23px;font-weight:500;font-size:20px;line-height:1.35;color:rgba(0,0,0,.8);white-space:nowrap">Diagnosis and Medication</p>
      <div class="ab" style="left:22px;top:74px;display:grid;gap:20px;justify-items:start">
@@ -672,7 +690,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     <div class="ab ui drop b-in e-rec" style="--d:.3s;left:620px;top:284px;width:307px;padding:20px 24px;display:flex;flex-direction:column;gap:20px">
      <div style="display:flex;gap:20px;align-items:center"><img src="assets/check-circle.svg" alt="" style="width:46px;height:46px"><div style="display:grid;gap:4px"><p class="s16">Received</p><p class="t20">GAD-7 #2</p></div></div>
      <img src="assets/b-line6.svg" alt="" style="width:100%;height:1px">
-     <div style="display:grid;gap:8px"><div class="row2"><p class="s16">Recorded</p><p class="s16">26/05</p></div><div class="row2"><p class="s16">Completion</p><p class="s16">6 of 7</p></div></div>
+     <div style="display:grid;gap:8px"><div class="row2"><p class="s16">Recorded</p><p class="s16">05/26</p></div><div class="row2"><p class="s16">Completion</p><p class="s16">6 of 7</p></div></div>
     </div>
    </div></div>
    <div class="ov"></div>
@@ -680,7 +698,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   <!-- 6 -->
   <article class="card navyc" tabindex="0">
    <a class="go" aria-hidden="true"><img src="assets/arrow.svg" alt=""><img src="assets/arrow.svg" alt=""></a>
-   <div class="txt"><h3>Protocol library</h3><p class="bd" style="max-width:18.7em">Access a growing library of treatment protocols within one central platform.</p></div>
+   <div class="txt"><h3>Protocol library</h3><p class="bd" style="max-width:18.7em">Access a growing library of evidence-based treatment protocols in one place.</p></div>
    <div class="vis js-stage" data-w="472" data-h="568" data-max="1.15"><div class="stage" style="width:472px;height:568px">
     <div class="ab proto behind" style="--d:.5s;--o:.3;left:90px;top:224px;padding:20px;gap:32px"></div>
     <div class="ab proto behind" style="--d:.3s;left:70px;top:240px;padding:20px;gap:32px;background:#bdbec6"></div>
@@ -702,7 +720,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   <div class="img"><img src="assets/cta.jpg" alt="Clinician positioning a TMS coil on a patient"></div>
   <div class="fade"></div>
   <div class="body">
-   <p class="k rv" style="--d:.12s">Explore Neurocare OS</p>
+   <p class="k rv" style="--d:.12s">Explore neurocare OS</p>
    <h2 class="h4 rv" style="--d:.18s">Everything you need to move forward</h2>
    <a class="cb pill rv" style="--d:.24s" href="#book-a-demo" data-contact>Book a demo</a>
   </div>
@@ -778,10 +796,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   </div>
   <div class="lapw"><div class="lap rv" style="--d:.2s"><img class="scr" src="assets/screen.png" alt=""><img class="frm" src="assets/laptop.png" alt="neurocare OS on a laptop"></div></div>
  </div>
- <div class="hw">
-  <b class="rv" style="--d:.1s">Need hardware too?</b>
-  <span class="rv" style="--d:.16s">Bundle neurocare OS with a TMS or EEG device.</span>
-  <a class="tl rv" style="--d:.22s" href="https://www.neurocaregroup.com/contact">Ask about bundles<span class="ar"><img src="assets/c-arrow.svg" alt=""><img src="assets/c-arrow.svg" alt=""></span></a>
+ <div class="hw rv" style="--d:.1s">
+  <div><b>Device bundles</b><p>Contact us to find out about bundling our TMS and EEG devices with neurocare OS</p></div>
+  <a class="cb pill sm" href="https://www.neurocaregroup.com/contact">Contact us</a>
  </div>
 </section>
 </main>
@@ -825,6 +842,12 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   <button class="ovl-x oi" data-close aria-label="Close"><img src="assets/close.svg" alt=""></button>
   <div class="ov-b">
    <h2 class="h4 oi" id="ovl-t">Your patient's full journey</h2>
+   <!-- optional video: shown only for cards with a data-video attribute (its value is the video URL; empty = placeholder) -->
+   <div class="ovv oi" id="ovv" hidden>
+    <video playsinline controls preload="metadata" hidden></video>
+    <button type="button" aria-label="Play video"><img src="assets/play-circle.svg" alt=""><img src="assets/play.svg" alt=""></button>
+    <p role="status"></p>
+   </div>
    <p class="ld oi">neurocare OS is easy-to-use, cloud-based platform that connects the patient journey, treatment workflows and clinical data in one environment. It reduces everyday complexity while giving your clinic the flexibility to integrate with EHR systems, add new evidence and expand into additional modalities over time.</p>
   </div>
   <div class="ov-c">
@@ -860,11 +883,14 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 document.querySelectorAll('.cb').forEach(b=>{const t=b.textContent.trim();b.innerHTML=`<span class="rl"><span class="nt">${t}</span><span class="ht" aria-hidden="true">${t}</span></span>`});
 
 /* ---------- data-driven bits ---------- */
-const proto=`<div><p class="t20">iTBS</p><p class="ds">Protocol for Depression consisting of 20 sessions, 6 mins each over the same day.<br>Focus on Left DLPFC.</p><div class="tags"><span class="tg b">Depression</span><span class="tg b">FDA-cleared</span><span class="tg b">MDR-cleared</span></div></div><span class="dt"><img src="assets/dots.svg" alt=""></span><div class="bt"><span class="ins">Installed<img src="assets/mark.svg" alt="" style="width:20px;height:20px"></span><img src="assets/stars.svg" alt="" style="width:78px;height:40px"></div>`;
+const proto=`<div><p class="t20">iTBS 600</p><p class="ds">Protocol for Depression consisting of 600 pulses over 30 sessions, 3 mins each per day. The target is the Left DLPFC.</p><div class="tags"><span class="tg b">Depression</span><span class="tg b ck"><img src="assets/check-teal.svg" alt="">FDA</span><span class="tg b ck"><img src="assets/check-teal.svg" alt="">CE</span></div></div><span class="dt"><img src="assets/dots.svg" alt=""></span><div class="bt"><span class="ins"><img src="assets/check-green.svg" alt="">Installed</span><img src="assets/stars.svg" alt="" style="width:78px;height:40px"></div>`;
 document.querySelectorAll('.proto').forEach(p=>p.innerHTML=proto);
 
-const lorem='Copytext in half of subline size Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy.';
-const list1=['Rating scales','Sleep analysis','Questionnaires','Patient management','Notification center','Something else'].map(t=>({t,p:lorem,ic:'<div class="ic"><img src="assets/i-brain.svg" alt=""></div>'}));
+const list1=[
+ {t:'Rating scales',p:'Integrated clinical rating scales make it easy to capture patient-reported outcomes, track treatment progress and support informed clinical decisions.'},
+ {t:'Sleep Diary',p:"The integrated sleep diary captures patients' sleep patterns over time, providing valuable insights to support assessment and treatment monitoring."},
+ {t:'Notification center',p:'Stay informed with centralized alerts highlighting important clinical findings and patient responses that may require attention.'}
+].map(x=>({...x,ic:'<div class="ic"><img src="assets/i-brain.svg" alt=""></div>'}));
 const list2=[
  {t:'Hosted on your region',p:'Access your clinical data from anywhere with secure storage on servers your region - EU and USA.',i:'i-region'},
  {t:'HIPAA compliant',p:'Keep sensitive patient information protected in accordance with US healthcare data privacy and security requirements.',i:'i-hipaa'},
@@ -965,15 +991,20 @@ document.querySelectorAll('#mpanel a').forEach(a=>a.addEventListener('click',()=
 
 /* overlay (bento details + book a demo): fades in, content staggers; closes on the close button, a click outside, or Esc */
 const ovl=document.getElementById('ovl'),ovT=document.getElementById('ovl-t'),ovP=ovl.querySelector('.ovl-p'),bar=document.getElementById('bar');let lastFocus=null;
+/* optional overlay video: undefined = no video, '' = placeholder, otherwise the video URL */
+const ovv=document.getElementById('ovv'),vid=ovv.querySelector('video'),vbtn=ovv.querySelector('button'),vmsg=ovv.querySelector('p');
+function setVideo(src){vid.pause();vid.hidden=true;vbtn.hidden=false;vmsg.textContent='';ovv.hidden=src===undefined;if(src)vid.src=src;else vid.removeAttribute('src')}
+vbtn.addEventListener('click',()=>{if(!vid.getAttribute('src')){vmsg.textContent='Video to be added';return}vbtn.hidden=true;vid.hidden=false;vid.play();vid.focus()});
 function openOvl(mode,opener){
  lastFocus=opener||null;ovl.dataset.mode=mode;
  ovl.querySelector('[role=dialog]').setAttribute('aria-labelledby',mode==='contact'?'ovl-tc':'ovl-t');
  if(mode==='bento'&&opener)ovT.textContent=opener.querySelector('h3').textContent;
+ setVideo(mode==='bento'&&opener?opener.dataset.video:undefined);
  [...ovl.querySelectorAll('.oi')].filter(e=>e.offsetParent!==null||e.classList.contains('ovl-x')).forEach((e,i)=>e.style.setProperty('--d',Math.min(.06+i*.05,.6)+'s'));
  ovP.scrollTop=0;ovl.classList.add('open');ovl.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';updBar();
  setTimeout(()=>ovl.querySelector('.ovl-x').focus({preventScroll:true}),50);
 }
-function closeOvl(){if(!ovl.classList.contains('open'))return;ovl.classList.remove('open');ovl.setAttribute('aria-hidden','true');document.body.style.overflow='';if(lastFocus&&lastFocus!==bar)lastFocus.focus({preventScroll:true});updBar()}
+function closeOvl(){if(!ovl.classList.contains('open'))return;vid.pause();ovl.classList.remove('open');ovl.setAttribute('aria-hidden','true');document.body.style.overflow='';if(lastFocus&&lastFocus!==bar)lastFocus.focus({preventScroll:true});updBar()}
 document.querySelectorAll('.card').forEach(c=>{c.setAttribute('role','button');c.addEventListener('click',()=>openOvl('bento',c));c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openOvl('bento',c)}})});
 /* every "Book a demo" opens the contact overlay */
 document.querySelectorAll('[data-contact]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openOvl('contact',a)}));
